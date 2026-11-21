@@ -1,0 +1,293 @@
+using System;
+using System.Linq;
+using ExiledToolkit;
+using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
+using RatHub.Core;
+using UnityEngine;
+
+namespace RatHub.Adapters;
+
+/// <summary>
+/// The window's game side, run once a frame: its open state, the view it sends to page.js, the presses the page asks
+/// for and a Fill all cages press in progress (one rat a frame). Page messages arrive on the web view's thread, so
+/// Exiled's Toolkit queues them and they are handled here, in this frame.
+/// </summary>
+internal sealed class RatSession
+{
+    /// <summary>The name the window holds the game's hotkeys and clicks under while it is open.</summary>
+    private const string WindowName = "RatHub.panel";
+
+    private const float RefreshSeconds = 1f;
+    private const float LiveSeconds = 1f;
+    private const float LiveOffset = 0.25f;
+
+    private static readonly Func<bool> IsTyping = () => ExiledToolkit.Typing.IsActive || GameKeys.IsGameTyping;
+
+    private readonly PageMailbox _messages = PageInbox.Listen(PageCommand.Prefix);
+    private readonly GameRats _game;
+    private readonly RatPage _page;
+    private readonly Func<KeyCode> _panelKey;
+    private readonly Action<string> _log;
+    private readonly Func<bool> _isPanelKeyDown;
+    private readonly FillRun _fill = new();
+
+    private string _shownView = "";
+    private float _nextRefreshAt;
+    private float _nextLiveAt = LiveOffset;
+    private bool? _sentLive;
+    private bool _isOpen;
+
+    public RatSession(GameRats game, RatPage page, Func<KeyCode> panelKey, Action<string> log)
+    {
+        _game = game;
+        _page = page;
+        _panelKey = panelKey;
+        _log = log;
+        _isPanelKeyDown = () => Input.GetKeyDown(_panelKey());
+    }
+
+    public void Update()
+    {
+        var now = RatTicker.Now();
+
+        _page.KeepInstalled(now);
+
+        while (_messages.TryTake(out var message)) HandleSafely(PageCommand.Parse(message));
+
+        if (now >= _nextLiveAt) SendLive(now);
+
+        var panelKey = _panelKey();
+
+        // One ask of Unity in a frame with no key going down, rather than one per key the window listens for.
+        var isAnyKeyDown = (panelKey != KeyCode.None || _isOpen) && Input.anyKeyDown;
+
+        if (isAnyKeyDown && Hotkey.Fires(panelKey != KeyCode.None, _isPanelKeyDown, IsTyping))
+        {
+            Toggle();
+
+            return;
+        }
+
+        if (_isOpen && isAnyKeyDown && Input.GetKeyDown(KeyCode.Escape))
+        {
+            Close();
+
+            return;
+        }
+
+        FillStep();
+
+        if (_isOpen && now >= _nextRefreshAt) PushView(now);
+    }
+
+    /// <summary>One rat a frame while a fill runs; the last one reports how it went.</summary>
+    private void FillStep()
+    {
+        if (!_fill.TryNext(out var move)) return;
+
+        var outcome = _game.Put(move);
+
+        if (!outcome.IsDone) _log("fill: " + outcome.Text);
+
+        _nextRefreshAt = 0f;
+
+        if (!_fill.Record(outcome.IsDone)) return;
+
+        var isChinese = GameLanguage.IsChinese();
+        var text = Texts.Filled.Say(isChinese, _fill.Put);
+
+        if (_fill.Missed > 0) text += " " + Texts.FillMissed.Say(isChinese, _fill.Missed);
+
+        Report(new Outcome(_fill.Put > 0, text));
+        _fill.Clear();
+    }
+
+    /// <summary>One command that throws must not cost the rest of the frame its commands or the key checks.</summary>
+    private void HandleSafely(PageCommand command)
+    {
+        try
+        {
+            Handle(command);
+        }
+        catch (Exception ex)
+        {
+            _log($"page command {command} failed: {ex}");
+            Report(new Outcome(false, Texts.Failed.Pick(GameLanguage.IsChinese())));
+        }
+    }
+
+    private void Handle(PageCommand command)
+    {
+        switch (command)
+        {
+            case PageCommand.Toggle:
+                Toggle();
+                return;
+            case PageCommand.Close:
+                Close();
+                return;
+            case PageCommand.Fill fill:
+                StartFill(fill.FirstCageId);
+                break;
+            case PageCommand.Put put:
+                Report(_game.Put(new Move(put.ItemId, put.CageId)));
+                break;
+            case PageCommand.Take take:
+                Report(_game.Take(take.CageId, take.Slot));
+                break;
+            case PageCommand.Ready:
+                _log("page script ready");
+                _page.ForgetWords();
+                _sentLive = null;
+                _nextLiveAt = 0f;
+                ReopenAfterReload();
+                return;
+            case PageCommand.NoScript:
+                _page.Install();
+                return;
+            case PageCommand.Resend:
+                _shownView = "";
+                break;
+            case PageCommand.Note note:
+                _log("page: " + note.Text);
+                return;
+            case PageCommand.Unknown unknown:
+                _log("page said: " + unknown.Text);
+                return;
+            default:
+                throw new InvalidOperationException("unhandled page command " + command);
+        }
+
+        // Redrawn at the next frame's refresh, so the press shows at once.
+        _nextRefreshAt = 0f;
+    }
+
+    private void StartFill(long firstCageId)
+    {
+        var isChinese = GameLanguage.IsChinese();
+
+        if (_fill.HasWork) return;
+
+        switch (_game.Read())
+        {
+            case RatScene.Home home:
+                var moves = FillPlan.Moves(home.Cages, home.Loose, firstCageId);
+
+                if (moves.Count > 0)
+                {
+                    _fill.Start(moves);
+                    _log($"fill: {moves.Count} rats to move");
+
+                    return;
+                }
+
+                Report(new Outcome(false, NothingToFill(home).Pick(isChinese)));
+                return;
+            case RatScene.NotReady notReady:
+                Report(new Outcome(false, Texts.NotReady.Say(isChinese, notReady.Reason)));
+                return;
+            default:
+                Report(new Outcome(false, Texts.NoGame.Pick(isChinese)));
+                return;
+        }
+    }
+
+    private static Phrase NothingToFill(RatScene.Home home)
+    {
+        if (home.Cages.Count == 0) return Texts.NoCages;
+
+        return home.Loose.Any(rat => rat.CanCage) ? Texts.AllFull : Texts.NothingToFill;
+    }
+
+    private void Report(Outcome outcome)
+    {
+        _log(outcome.Text);
+        _page.Status(outcome.Text, _isOpen, outcome.IsDone ? ToastKind.Info : ToastKind.Error);
+    }
+
+    /// <summary>
+    /// Tells the page whether a game is loaded, so the HUD button shows only then, and which key opens the window. Sent
+    /// when that changes; a reloaded page starts blank, so its ready message has it sent again.
+    /// </summary>
+    private void SendLive(float now)
+    {
+        _nextLiveAt += LiveSeconds;
+
+        if (_nextLiveAt <= now) _nextLiveAt = now + LiveSeconds;
+
+        var isLive = GameRats.IsLive;
+
+        if (!isLive) _fill.Clear();
+        if (_sentLive == isLive) return;
+
+        if (_page.Live(isLive, KeyName()))
+        {
+            _sentLive = isLive;
+            _log($"HUD button {(isLive ? "shown" : "hidden")}");
+        }
+
+        if (!isLive) Close();
+    }
+
+    private string KeyName() => _panelKey() == KeyCode.None ? "" : _panelKey().ToString();
+
+    private void Toggle()
+    {
+        if (_isOpen) Close();
+        else Open();
+    }
+
+    /// <summary>With no game loaded the window stays shut and says so.</summary>
+    private void Open()
+    {
+        if (!GameRats.IsLive)
+        {
+            Report(new Outcome(false, Texts.NoGame.Pick(GameLanguage.IsChinese())));
+
+            return;
+        }
+
+        _isOpen = true;
+        InputGate.Opened(WindowName);
+        _shownView = ReadView(RatTicker.Now());
+        _page.Open(_shownView);
+        _log("window opened");
+    }
+
+    private void Close()
+    {
+        if (!_isOpen) return;
+
+        _isOpen = false;
+        InputGate.Closed(WindowName);
+        _page.Close();
+    }
+
+    /// <summary>Sends the view only when it changed, so an idle window costs one read a second and nothing more.</summary>
+    private void PushView(float now)
+    {
+        var view = ReadView(now);
+
+        if (view == _shownView) return;
+
+        if (_page.Show(view)) _shownView = view;
+    }
+
+    /// <summary>A reloaded web view starts with the window shut, so a window the game side thinks is open is drawn again.</summary>
+    private void ReopenAfterReload()
+    {
+        if (!_isOpen) return;
+
+        _shownView = ReadView(RatTicker.Now());
+        _page.Open(_shownView);
+    }
+
+    private string ReadView(float now)
+    {
+        _nextRefreshAt = now + RefreshSeconds;
+
+        return RatView.For(_game.Read(), _fill.Left);
+    }
+}
