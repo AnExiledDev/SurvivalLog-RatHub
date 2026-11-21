@@ -69,7 +69,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [*][b]游戏的老鼠笼面板[/b]：调长或调短寿命后，面板显示的剩余天数和 Rat Hub 一致。[/*]
 [*][b]界面大小[/b]：可以用 Exiled's Toolkit 的界面大小设置放大或缩小窗口，也可以用 Rat Hub 的 UiScale 设置单独调整本模组的大小。[/*]
 [/list]
-用过一部分的老鼠不能放进笼子，和游戏里一样。Rat Hub 会显示它，但不会移动它。
+游戏不允许把用过一部分的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
 
 [size=5]已知问题[/size]
 暂无。
