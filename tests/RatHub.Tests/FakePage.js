@@ -252,7 +252,7 @@ var FakeDocument = class {
   }
 };
 
-// Root.html's own document, which holds the page iframes.
+// Root.html's document, which holds the page iframes.
 var document = new FakeDocument();
 
 // What the script posts to the plugin.

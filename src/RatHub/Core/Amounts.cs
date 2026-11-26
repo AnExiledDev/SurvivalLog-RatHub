@@ -73,7 +73,7 @@ public static class Lifespan
 {
     public const float SecondsPerDay = 86400f;
 
-    /// <summary>The game takes this many seconds off a caged rat's life at each tick, for the game's tick.</summary>
+    /// <summary>Seconds taken off a caged rat's life at each tick, from the game's tick and the lifespan setting.</summary>
     public static float Tick(float gameTick, Multiplier lifespan) => lifespan.IsGameAmount ? gameTick : gameTick / lifespan.Value;
 
     /// <summary>Days a caged rat has left at the setting, from the seconds the game keeps for it.</summary>

@@ -10,17 +10,17 @@ Press the rat button in the tool column on the left of the screen to open it, or
 - **Rats outside cages**: every live rat in your bag and home storage, with its days left and where it is, the ones closest to dying first.
 - **Fill all cages**: one press moves the rats with the fewest days left into the cages with room. Click a cage first to fill that one before the others.
 - **One rat at a time**: put any rat in a cage, or take one out to your bag.
-- **Cage settings**: the power each caged rat makes, how many rats each cage size holds, how much food caged rats eat and how long they live in a cage. Each one starts at the game's normal value, so nothing changes until you pick a number. Changes apply right away, also to cages already built.
-- **The game's cage panel**: with a longer or shorter lifespan set, the game's cage window shows the same days left as Rat Hub.
+- **Cage settings**: the power each caged rat makes, how many rats each cage size holds, how much food caged rats eat and how long they live in a cage. Each one starts at the game's normal value, so nothing changes until you pick a number. Changes apply right away, even to cages you already built.
+- **The game's Rat Cage Panel**: with a longer or shorter lifespan set, it shows the same days left as Rat Hub.
 - **UI size**: Exiled's Toolkit's UI size setting (`UiScale`) draws the window bigger or smaller. Rat Hub's `UiScale` under Interface sets a size for this mod alone. At 0, the default, it follows the Toolkit's.
 
-The game doesn't let a partly used rat go in a cage, so Rat Hub lists it but leaves it where it is.
+The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but leaves it where it is.
 
 ## Requirements
 
-- Survival Log 1.1.21671. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.1.21671. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, lays the HUD's tool buttons out in columns when there are more than four, and its UI size setting sizes the window.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, lays out the tool buttons on the left of the screen in columns when there are more than four, and its UI size setting sizes the window.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
 ## Install
@@ -52,7 +52,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.rathub.cfg`, created the fi
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.1.0 started`, followed by `Rat Hub's key waits while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
+Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.1.1 started`, followed by `Rat Hub's key does nothing while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
 
 ## Known issues
 

@@ -13,7 +13,7 @@ namespace RatHub.Adapters;
 /// Capacity, BasePower and FuelRate when it is placed or loaded (RatCageComponent.OnInit), so cages placed after a
 /// write pick the numbers up on their own; cages already standing get them written straight in. The table is built
 /// once when the game starts, so it is tried every two seconds until it has loaded, then again only when a setting
-/// changes. Each number is reported to Mod Manager, and one back at the game's counts as put back.
+/// changes. Each number is reported to Mod Manager, and a number set back to the game's value counts as restored.
 /// </summary>
 internal sealed class CageTuning
 {

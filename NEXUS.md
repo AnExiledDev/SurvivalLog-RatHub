@@ -10,11 +10,11 @@ Every living rat in one window, with how many days each one has left. See every 
 [*][b]Rats outside cages[/b]: every live rat in your bag and home storage, with its days left and where it is, the ones closest to dying first.[/*]
 [*][b]Fill all cages[/b]: one press moves the rats with the fewest days left into the cages with room. Click a cage first to fill that one before the others.[/*]
 [*][b]One rat at a time[/b]: put any rat in a cage, or take one out to your bag.[/*]
-[*][b]Cage settings[/b]: the power each caged rat makes, how many rats each cage size holds, how much food caged rats eat and how long they live in a cage. Each one starts at the game's normal value, so nothing changes until you pick a number. Changes apply right away, also to cages already built.[/*]
-[*][b]The game's cage window[/b]: with a longer or shorter lifespan set, it shows the same days left as Rat Hub.[/*]
+[*][b]Cage settings[/b]: the power each caged rat makes, how many rats each cage size holds, how much food caged rats eat and how long they live in a cage. Each one starts at the game's normal value, so nothing changes until you pick a number. Changes apply right away, even to cages you already built.[/*]
+[*][b]The game's Rat Cage Panel[/b]: with a longer or shorter lifespan set, it shows the same days left as Rat Hub.[/*]
 [*][b]UI size[/b]: Exiled's Toolkit's UI size setting draws the window bigger or smaller. Rat Hub's UiScale setting can set a size for this mod alone.[/*]
 [/list]
-The game doesn't let a partly used rat go in a cage, so Rat Hub lists it but leaves it where it is.
+The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but leaves it where it is.
 
 Works in English and Chinese.
 
@@ -69,7 +69,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [*][b]游戏的老鼠笼面板[/b]：调长或调短寿命后，面板显示的剩余天数和 Rat Hub 一致。[/*]
 [*][b]界面大小[/b]：可以用 Exiled's Toolkit 的界面大小设置放大或缩小窗口，也可以用 Rat Hub 的 UiScale 设置单独调整本模组的大小。[/*]
 [/list]
-游戏不允许把用过一部分的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
+游戏不允许把吃剩的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
 
 [size=5]已知问题[/size]
 暂无。
@@ -80,7 +80,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [list]
 [*]Survival Log 1.1.21671。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 或更新版本。没有它本模组不会加载。打字时它让 Rat Hub 的按键不起作用。窗口关闭时，它把 Rat Hub 的消息显示为弹出通知。它让在 Mod Manager 的模组界面修改的设置无需重启即可生效，它的界面大小设置还能调整窗口的大小。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 或更新版本。没有它本模组不会加载。打字时它让 Rat Hub 的按键不起作用。窗口关闭时，它把 Rat Hub 的消息显示为弹出通知。它让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，它的界面大小设置还能调整窗口的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
 [/list]
 

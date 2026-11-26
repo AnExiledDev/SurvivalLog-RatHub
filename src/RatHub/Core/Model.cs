@@ -13,8 +13,8 @@ public sealed record Cage(long Id, string Name, int Slots, IReadOnlyList<CagedRa
 }
 
 /// <summary>
-/// A live rat in the bag or a home storage. CanCage is false for one the game would refuse, such as a rat that was
-/// partly used.
+/// A live rat in the bag or a home storage. CanCage is false for one the game would refuse, such as a partially
+/// eaten rat.
 /// </summary>
 public sealed record LooseRat(long ItemId, int ConfigId, string Name, string? Icon, float Days, string Place, bool CanCage);
 

@@ -3,7 +3,7 @@ using ExiledToolkit.Kit;
 
 namespace RatHub.Core;
 
-/// <summary>The words the mod puts on screen: press results, reasons and the window's own labels.</summary>
+/// <summary>The words the mod puts on screen: press results, reasons and the window's labels.</summary>
 public static class Texts
 {
     private const string Log = "BepInEx/LogOutput.log";
@@ -22,18 +22,20 @@ public static class Texts
     public static readonly Phrase BagFull = new("Your bag is full, so the rat stays in the cage.", "背包已满，老鼠留在笼子里。");
     public static readonly Phrase CageFull = new("{0} is full.", "{0}已经满了。");
     public static readonly Phrase CageGone = new("That cage is gone.", "这个笼子已经不在了。");
-    public static readonly Phrase RatGone = new("That rat is not there any more.", "这只老鼠已经不在了。");
+    public static readonly Phrase RatGone = new("That rat is not there anymore.", "这只老鼠已经不在了。");
     public static readonly Phrase CantCage = new("{0} can't go in a cage.", "{0}不能放进笼子。");
     public static readonly Phrase Refused = new("The game would not put {0} in {1}.", "游戏没有把{0}放进{1}。");
     public static readonly Phrase NothingToFill = new("No loose rats can go in a cage.", "没有能放进笼子的老鼠。");
     public static readonly Phrase NoCages = new("No rat cages at home. Build one first.", "家中没有老鼠笼。请先建造一个。");
     public static readonly Phrase AllFull = new("Every cage is full.", "所有笼子都满了。");
-    public static readonly Counted Filled = new(new("Put 1 rat in a cage.", "已把 {0} 只老鼠放进笼子。"), new("Put {0} rats in cages.", "已把 {0} 只老鼠放进笼子。"));
+    public static readonly Counted Filled = new(new("1 rat went into a cage.", "已把 {0} 只老鼠放进笼子。"), new("{0} rats went into cages.", "已把 {0} 只老鼠放进笼子。"));
     public static readonly Counted FillMissed = new(new("1 rat could not go in.", "{0} 只老鼠没能放进去。"), new("{0} rats could not go in.", "{0} 只老鼠没能放进去。"));
 
-    public static readonly Phrase UninstallNeedsRoom = new(
-        "Rat Hub uninstall: make room in your bag for {0} more rats. They are from cages holding more than the normal number.",
-        "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它们来自装得比原本数量多的笼子。");
+    public static readonly Counted UninstallNeedsRoom = new(
+        new("Rat Hub uninstall: make room in your bag for 1 more rat. It is from a cage holding more than the normal number.",
+            "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它来自装得比原本数量多的笼子。"),
+        new("Rat Hub uninstall: make room in your bag for {0} more rats. They are from cages holding more than the normal number.",
+            "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它们来自装得比原本数量多的笼子。"));
     public static readonly Phrase UninstallDone = new(
         "Rat Hub uninstall: every cage is back to its normal size. Save, quit, then remove the mod.",
         "Rat Hub 卸载：所有笼子都已恢复原本大小。请保存并退出游戏，然后移除本模组。");
@@ -52,6 +54,7 @@ public static class Texts
         ("put", new("Put in cage", "放进笼子")),
         ("count", new("{0} of {1} rats", "{0} / {1} 只")),
         ("daysOf", new("{0} of {1} days left", "还剩 {0} / {1} 天")),
+        ("dayIn", new("{0} day left, in {1}", "还剩 {0} 天，在{1}")),
         ("daysIn", new("{0} days left, in {1}", "还剩 {0} 天，在{1}")),
         ("empty", new("Empty", "空位")),
         ("goesTo", new("Rats go into: {0}", "老鼠会放进：{0}")),

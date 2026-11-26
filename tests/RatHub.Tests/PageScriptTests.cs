@@ -7,7 +7,7 @@ namespace RatHub.Tests;
 /// <summary>The window and the HUD button as the player uses them, driven through page.js in Jint.</summary>
 public class PageScriptTests
 {
-    // Cage 10 is full, cage 20 has one rat and room for one more, cage 30 is empty. Rat 1 was partly used.
+    // Cage 10 is full, cage 20 has one rat and room for one more, cage 30 is empty. Rat 1 is partially eaten.
     private static RatScene.Home Home() => new(
         new[] { Cage(10, 1, InCage(0)), Cage(20, 2, InCage(0, 0.5f)), Cage(30, 4) },
         new[] { Loose(1, 1f, canCage: false), Loose(2, 3f), Loose(3, 6f, place: "Wardrobe") });
@@ -97,7 +97,7 @@ public class PageScriptTests
 
         page.Click("panelButton('fill','20')");
         page.Click("panelButton('put','2|20')");
-        page.Status("Put 2 rats in cages.");
+        page.Status("2 rats went into cages.");
         page.Click("panelButton('take','20|0')");
 
         Assert.Equal(new PageCommand[] { new PageCommand.Fill(20), new PageCommand.Take(20, 0) }, page.Sent);
@@ -124,6 +124,15 @@ public class PageScriptTests
         Assert.Contains("1 of 1 rats", text);
         Assert.Contains("0.5 of 10 days left", text);
         Assert.Contains("6 days left, in Wardrobe", text);
+    }
+
+    [Fact]
+    public void One_day_left_reads_as_one_day()
+    {
+        var text = Opened().Text("panel().textContent");
+
+        Assert.Contains("1 day left, in your bag", text);
+        Assert.Contains("3 days left, in your bag", text);
     }
 
     [Fact]

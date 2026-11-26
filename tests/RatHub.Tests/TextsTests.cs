@@ -68,9 +68,11 @@ public class TextsTests
     [Fact]
     public void Counts_of_one_read_as_one()
     {
-        Assert.Equal("Put 1 rat in a cage.", Texts.Filled.Say(false, 1));
-        Assert.Equal("Put 3 rats in cages.", Texts.Filled.Say(false, 3));
+        Assert.Equal("1 rat went into a cage.", Texts.Filled.Say(false, 1));
+        Assert.Equal("3 rats went into cages.", Texts.Filled.Say(false, 3));
         Assert.Equal("1 rat could not go in.", Texts.FillMissed.Say(false, 1));
+        Assert.Equal("Rat Hub uninstall: make room in your bag for 1 more rat. It is from a cage holding more than the normal number.", Texts.UninstallNeedsRoom.Say(false, 1));
+        Assert.Equal("Rat Hub uninstall: make room in your bag for 3 more rats. They are from cages holding more than the normal number.", Texts.UninstallNeedsRoom.Say(false, 3));
         Assert.DoesNotContain(AllPhrases(), phrase => phrase.En.Contains("(s)"));
     }
 

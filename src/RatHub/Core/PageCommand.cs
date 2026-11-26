@@ -20,8 +20,8 @@ public abstract record PageCommand
     public sealed record Close : PageCommand;
 
     /// <summary>
-    /// Fill every cage with room from the loose rats, shortest-lived first, starting with the cage the player picked
-    /// (0 for none).
+    /// Fill every cage with room from the loose rats, the ones with the fewest days left first, starting with the cage
+    /// the player picked (0 for none).
     /// </summary>
     public sealed record Fill(long FirstCageId) : PageCommand;
 

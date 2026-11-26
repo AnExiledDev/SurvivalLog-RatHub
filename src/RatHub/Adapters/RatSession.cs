@@ -60,7 +60,7 @@ internal sealed class RatSession
 
         var panelKey = _panelKey();
 
-        // One ask of Unity in a frame with no key going down, rather than one per key the window listens for.
+        // One call to Unity on a frame with no key pressed, instead of one for each key the window listens for.
         var isAnyKeyDown = (panelKey != KeyCode.None || _isOpen) && Input.anyKeyDown;
 
         if (isAnyKeyDown && Hotkey.Fires(panelKey != KeyCode.None, _isPanelKeyDown, IsTyping))

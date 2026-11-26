@@ -146,8 +146,8 @@ internal sealed class GameRats
     }
 
     /// <summary>
-    /// Every live rat the player can reach. Storage the game keeps out of the building pool (a trap's own store,
-    /// set-apart chests) is skipped, the same as Trap Hub skips it for bait.
+    /// Every live rat the player can reach. Storage the game leaves out of crafting and eating (locked bags, the brew
+    /// barrel and other machine bins) is skipped, the same as Trap Hub skips it for bait.
     /// </summary>
     private List<LooseRat> ReadLoose(BattleLogicWorld world, ConfigManager config, long roleId, bool isChinese)
     {
@@ -265,7 +265,7 @@ internal sealed class GameRats
         return liveToCorpse != null && liveToCorpse.ContainsKey(configId);
     }
 
-    /// <summary>The game's test for a rat that can go in a cage: one that was never partly used.</summary>
+    /// <summary>The game's test for a rat that can go in a cage: one that was never partially eaten.</summary>
     private static bool IsIntact(ItemData item, Config_Item? row)
     {
         var most = ItemValueDisplayHelper.GetEffectiveMaxUseTimes(item, row);

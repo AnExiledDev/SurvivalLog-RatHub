@@ -17,7 +17,7 @@ namespace RatHub;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.rathub";
-    private const string Version = "0.1.0";
+    private const string Version = "0.1.1";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings, UI size and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -39,8 +39,8 @@ public sealed class Plugin : BasePlugin
         ModUiSize.Bind(Config, UiSizeName);
 
         var panelKey = Config.Bind("General", "PanelKey", Enum.Parse<KeyCode>(Hotkey.DefaultKey),
-            "Key that opens and closes the Rat Hub window. Unbound by default: the rat button in the HUD's tool column opens the window. Set a key here to open it from the keyboard too.\n" +
-            "打开和关闭 Rat Hub 窗口的按键。默认不绑定：HUD 工具栏中的老鼠按钮可以打开窗口。在这里设置按键后，也可以用键盘打开。");
+            "Key that opens and closes the Rat Hub window. Unbound by default: the rat button in the tool column on the left of the screen opens the window. Set a key here to open it from the keyboard too.\n" +
+            "打开和关闭 Rat Hub 窗口的按键。默认不绑定：屏幕左侧工具栏中的老鼠按钮可以打开窗口。在这里设置按键后，也可以用键盘打开。");
         var power = Config.Bind("Cages", "PowerPerRat", 6f, new ConfigDescription(
             "Power each rat in a rat cage makes. 6 is the normal game value.\n" +
             "老鼠笼里每只老鼠的发电量。6 是游戏原本的数值。",
@@ -58,14 +58,14 @@ public sealed class Plugin : BasePlugin
             "老鼠在笼中能活多久，按正常寿命的倍数计。1 是游戏原本的数值，2 是活两倍长。从笼中取出的老鼠恢复正常的剩余时间。",
             new AcceptableValueRange<float>(LeastLifespan, MostLifespan)));
         var uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Rat Hub, then load your save and go home. Every cage goes back to its normal size, and the rats past that size go to your bag. Make room in your bag if a toast says some are waiting. Power, food and lifespan need nothing. Then save the game, quit, and remove RatHub.dll.\n" +
-            "移除 Rat Hub 之前请先打开此项，然后读取存档并回家。所有老鼠笼都会恢复原本的大小，超出的老鼠会放进背包。如果提示有老鼠在等待，请腾出背包空间。发电量、食物和寿命不需要处理。然后存档、退出游戏，再删除 RatHub.dll。");
+            "Turn this on before you remove Rat Hub, then load your save and go home. Every cage goes back to its normal size, and the rats that no longer fit go to your bag. Make room in your bag if a toast says some are waiting. Then save the game, quit, and remove RatHub.dll. Power, food and lifespan need nothing.\n" +
+            "移除 Rat Hub 之前请先打开此项，然后读取存档并回家。所有老鼠笼都会恢复原本的大小，放不下的老鼠会放进背包。如果提示有老鼠在等待，请腾出背包空间。然后存档、退出游戏，再删除 RatHub.dll。发电量、食物和寿命不需要处理。");
         var isLoggingToFile = Config.Bind("Diagnostics", "LogToFile", false, new ConfigDescription(
             "When true, what Rat Hub does is also written to BepInEx\\rat-hub.log, which is kept between game starts. Turn it on when reporting a problem.\n" +
             "设为 true 时，Rat Hub 的操作也会写入 BepInEx\\rat-hub.log，该文件在重启游戏后保留。报告问题时再打开。", null, "ModManager.Advanced"));
         var log = new ModLog(Log, LogFileName);
 
-        // Before the first line, since the file copy is on until the setting says otherwise.
+        // Set before the first log line, since writing to the file stays on until this setting turns it off.
         LiveSettings.Watch(isLoggingToFile, isOn => log.IsFileOn = isOn);
 
         var hooks = new PatchKit(new Harmony(Guid), log.Write);

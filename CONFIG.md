@@ -20,7 +20,7 @@ Each one starts at the game's normal value, so a fresh install changes nothing u
 | `LargeCageRats` | `8` | How many rats the Large Rat Cage holds, from 1 to 32. |
 | `ExtraLargeCageRats` | `16` | How many rats the Extra Large Rat Cage holds, from 1 to 32. |
 | `FoodUse` | `1` | How much food caged rats eat, times the normal amount, from 0.1 to 10. 0.5 is half and 2 is double. |
-| `RatLifespan` | `1` | How long rats live in a cage, times their normal life, from 0.25 to 10. 2 makes them live twice as long. Rat Hub and the game's cage window both show the longer days left. A rat taken out of a cage shows its normal days left again and ages at the normal rate. |
+| `RatLifespan` | `1` | How long rats live in a cage, times their normal life, from 0.25 to 10. 2 makes them live twice as long. The days left in Rat Hub and in the game's Rat Cage Panel follow this setting. A rat taken out of a cage shows its normal days left again and ages at the normal rate. |
 
 ## Interface
 

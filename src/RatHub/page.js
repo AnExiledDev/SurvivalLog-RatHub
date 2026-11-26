@@ -341,7 +341,8 @@
   }
 
   function looseRow(rat, target) {
-    var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysIn', rat.days, rat.place), rat.days));
+    var daysText = rat.days === 1 ? say('dayIn', rat.days, rat.place) : say('daysIn', rat.days, rat.place);
+    var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(daysText, rat.days));
     var row = add(el('div', 'rh-row rh-big'), icon(rat.icon), name);
 
     if (!rat.ok) return add(row, el('span', 'rh-badge', say('cantCage')));
