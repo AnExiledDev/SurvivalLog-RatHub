@@ -18,7 +18,7 @@ The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but
 
 ## Requirements
 
-- Survival Log 1.1.21671. A game update can break it until the mod is updated.
+- Survival Log 1.2.24311. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, lays out the tool buttons on the left of the screen in columns when there are more than four, and its UI size setting sizes the window.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
@@ -52,7 +52,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.rathub.cfg`, created the fi
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.1.1 started`, followed by `Rat Hub's key does nothing while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
+Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.1.2 started`, followed by `Rat Hub's key does nothing while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
 
 ## Known issues
 

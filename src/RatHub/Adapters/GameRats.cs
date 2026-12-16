@@ -18,6 +18,9 @@ namespace RatHub.Adapters;
 /// </summary>
 internal sealed class GameRats
 {
+    /// <summary>RatCageComponent.ReserveHealth, the feed reserve that makes caged rats live longer.</summary>
+    private const int HealthReserve = 2;
+
     private readonly Action<string> _log;
     private readonly HashSet<string> _reportedFailures = new();
     private Task<(IconIndex Icons, string Note)>? _iconScan;
@@ -129,6 +132,7 @@ internal sealed class GameRats
     {
         var rats = new List<CagedRat>();
         var mice = component.GetMice();
+        var cageBonus = CageBonus(component);
 
         for (var slot = 0; mice != null && slot < mice.Count; slot++)
         {
@@ -139,7 +143,7 @@ internal sealed class GameRats
             var item = ItemRow(config, mouse.ConfigId);
             var life = item?.Life ?? 0;
 
-            rats.Add(new CagedRat(slot, mouse.ConfigId, ItemName(config, item, mouse.ConfigId), ItemIcon(item), Lifespan.CagedDays(mouse.RemainLifeSeconds, lifespan), life * lifespan.Value));
+            rats.Add(new CagedRat(slot, mouse.ConfigId, ItemName(config, item, mouse.ConfigId), ItemIcon(item), Lifespan.CagedDays(mouse.RemainLifeSeconds, lifespan, cageBonus), Lifespan.CagedMaxDays(life, lifespan, cageBonus)));
         }
 
         return new Cage(furniture.InstanceId, name, component.MaxMouseSlots, rats);
@@ -257,6 +261,10 @@ internal sealed class GameRats
     }
 
     internal static int MouseCount(RatCageComponent component) => component.GetMice()?.Count ?? 0;
+
+    /// <summary>The cage's life bonus as its panel counts it: from the cage's upgrades and its health reserve.</summary>
+    private static float CageBonus(RatCageComponent component) =>
+        Lifespan.CageBonus(RatCageEnhanceRules.LifeExtendSum(component.IsReserveOn(HealthReserve), idleByGrid: false));
 
     private static bool IsLiveRat(int configId)
     {

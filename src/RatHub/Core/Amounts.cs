@@ -76,8 +76,21 @@ public static class Lifespan
     /// <summary>Seconds taken off a caged rat's life at each tick, from the game's tick and the lifespan setting.</summary>
     public static float Tick(float gameTick, Multiplier lifespan) => lifespan.IsGameAmount ? gameTick : gameTick / lifespan.Value;
 
-    /// <summary>Days a caged rat has left at the setting, from the seconds the game keeps for it.</summary>
-    public static float CagedDays(float remainSeconds, Multiplier lifespan) => Math.Max(0f, remainSeconds) / SecondsPerDay * lifespan.Value;
+    /// <summary>The cage life factor for a cage with no life bonus.</summary>
+    public const float NoCageBonus = 1f;
+
+    /// <summary>
+    /// How much longer rats live in a cage: 1 plus the life bonus the game gives that cage (RatCageEnhanceRules
+    /// .LifeExtendSum). The game ages caged rats slower by this factor and shows their days times it. A negative bonus
+    /// or one that is not a number counts as no bonus.
+    /// </summary>
+    public static float CageBonus(float lifeExtend) => float.IsFinite(lifeExtend) && lifeExtend > 0f ? NoCageBonus + lifeExtend : NoCageBonus;
+
+    /// <summary>Days a caged rat has left at the setting, from the seconds the game keeps for it and its cage's life bonus.</summary>
+    public static float CagedDays(float remainSeconds, Multiplier lifespan, float cageBonus) => Math.Max(0f, remainSeconds) / SecondsPerDay * lifespan.Value * cageBonus;
+
+    /// <summary>The days a rat of this kind lives in this cage at the setting.</summary>
+    public static float CagedMaxDays(int lifeDays, Multiplier lifespan, float cageBonus) => lifeDays * lifespan.Value * cageBonus;
 
     /// <summary>
     /// Days a loose rat has left, the way the game counts it when the rat goes into a cage: the hours until it expires,

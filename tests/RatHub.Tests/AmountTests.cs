@@ -71,8 +71,28 @@ public class AmountTests
     {
         Assert.Equal(300f, Lifespan.Tick(600f, Double));
         Assert.Equal(600f, Lifespan.Tick(600f, Multiplier.Game));
-        Assert.Equal(10f, Lifespan.CagedDays(5f * Lifespan.SecondsPerDay, Double), 3);
-        Assert.Equal(0f, Lifespan.CagedDays(-100f, Double));
+        Assert.Equal(10f, Lifespan.CagedDays(5f * Lifespan.SecondsPerDay, Double, Lifespan.NoCageBonus), 3);
+        Assert.Equal(0f, Lifespan.CagedDays(-100f, Double, Lifespan.NoCageBonus));
+        Assert.Equal(20f, Lifespan.CagedMaxDays(10, Double, Lifespan.NoCageBonus), 3);
+    }
+
+    [Fact]
+    public void A_cage_upgrade_that_makes_rats_live_longer_shows_in_the_days_like_the_cage_panel()
+    {
+        // The game ages a caged rat slower by 1 plus the cage's life bonus, and its cage panel shows the days times that.
+        var bonus = Lifespan.CageBonus(0.5f);
+
+        Assert.Equal(15f, Lifespan.CagedDays(5f * Lifespan.SecondsPerDay, Double, bonus), 3);
+        Assert.Equal(30f, Lifespan.CagedMaxDays(10, Double, bonus), 3);
+        Assert.Equal(7.5f, Lifespan.CagedDays(5f * Lifespan.SecondsPerDay, Multiplier.Game, bonus), 3);
+    }
+
+    [Fact]
+    public void A_bad_life_bonus_from_the_game_counts_as_none()
+    {
+        Assert.Equal(Lifespan.NoCageBonus, Lifespan.CageBonus(-1f));
+        Assert.Equal(Lifespan.NoCageBonus, Lifespan.CageBonus(float.NaN));
+        Assert.Equal(Lifespan.NoCageBonus, Lifespan.CageBonus(float.PositiveInfinity));
     }
 
     [Fact]

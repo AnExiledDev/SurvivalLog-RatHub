@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- A caged rat's days left now include the extra life its cage gives it, so they match the cage panel.
+- Made for Survival Log 1.2.24311.
+
 ## 0.1.1
 
 - Fixed: the window said "1 days left" for a rat with one day left.
