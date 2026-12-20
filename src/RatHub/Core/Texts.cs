@@ -28,11 +28,11 @@ public static class Texts
     public static readonly Phrase NothingToFill = new("No loose rats can go in a cage.", "没有能放进笼子的老鼠。");
     public static readonly Phrase NoCages = new("No rat cages at home. Build one first.", "家中没有老鼠笼。请先建造一个。");
     public static readonly Phrase AllFull = new("Every cage is full.", "所有笼子都满了。");
-    public static readonly Counted Filled = new(new("1 rat went into a cage.", "已把 {0} 只老鼠放进笼子。"), new("{0} rats went into cages.", "已把 {0} 只老鼠放进笼子。"));
-    public static readonly Counted FillMissed = new(new("1 rat could not go in.", "{0} 只老鼠没能放进去。"), new("{0} rats could not go in.", "{0} 只老鼠没能放进去。"));
+    public static readonly Counted Filled = new(new("{0} rat went into a cage.", "已把 {0} 只老鼠放进笼子。"), new("{0} rats went into cages.", "已把 {0} 只老鼠放进笼子。"));
+    public static readonly Counted FillMissed = new(new("{0} rat could not go in.", "{0} 只老鼠没能放进去。"), new("{0} rats could not go in.", "{0} 只老鼠没能放进去。"));
 
     public static readonly Counted UninstallNeedsRoom = new(
-        new("Rat Hub uninstall: make room in your bag for 1 more rat. It is from a cage holding more than the normal number.",
+        new("Rat Hub uninstall: make room in your bag for {0} more rat. It is from a cage holding more than the normal number.",
             "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它来自装得比原本数量多的笼子。"),
         new("Rat Hub uninstall: make room in your bag for {0} more rats. They are from cages holding more than the normal number.",
             "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它们来自装得比原本数量多的笼子。"));
@@ -67,4 +67,7 @@ public static class Texts
         ("escClose", new("Esc closes the window", "按 Esc 关闭窗口")),
         ("keyClose", new("{0} or Esc closes the window", "按 {0} 或 Esc 关闭窗口")),
     };
+
+    /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slrathubWords", Page);
 }

@@ -18,7 +18,7 @@ internal sealed class PageScript
     {
         _engine.Execute(Resource("RatHub.Tests.FakePage.js"));
         _engine.Execute(Resource("ExiledToolkit.api.js"));
-        _engine.Execute(PageWords.Script(isChinese: false));
+        _engine.Execute(Texts.Words.Script(isChinese: false));
         _engine.Execute(Resource("RatHub.page.js"));
         Hear();
     }

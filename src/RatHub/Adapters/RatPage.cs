@@ -23,7 +23,7 @@ internal sealed class RatPage
     {
         _page = new WebPage(typeof(RatPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
-            Words = PageWords.Script,
+            Words = Texts.Words.Script,
             CheckOffset = 0.6f,
         };
     }
