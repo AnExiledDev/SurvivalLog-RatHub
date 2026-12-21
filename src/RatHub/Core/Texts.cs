@@ -52,10 +52,6 @@ public static class Texts
         ("filling", new("Filling cages, {0} to go", "正在装笼，还剩 {0} 只")),
         ("take", new("Take out", "取出")),
         ("put", new("Put in cage", "放进笼子")),
-        ("count", new("{0} of {1} rats", "{0} / {1} 只")),
-        ("daysOf", new("{0} of {1} days left", "还剩 {0} / {1} 天")),
-        ("dayIn", new("{0} day left, in {1}", "还剩 {0} 天，在{1}")),
-        ("daysIn", new("{0} days left, in {1}", "还剩 {0} 天，在{1}")),
         ("empty", new("Empty", "空位")),
         ("goesTo", new("Rats go into: {0}", "老鼠会放进：{0}")),
         ("pickCage", new("Click a cage to put rats in it.", "点一个笼子，把老鼠放进去。")),
@@ -68,6 +64,17 @@ public static class Texts
         ("keyClose", new("{0} or Esc closes the window", "按 {0} 或 Esc 关闭窗口")),
     };
 
+    /// <summary>
+    /// The window's counts, sent as "name.one" and "name". {0} is the count the line is picked by; days can have a
+    /// decimal, such as 1.5.
+    /// </summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
+    {
+        ("count", new(new("{1} of {0} rat", "{1} / {0} 只"), new("{1} of {0} rats", "{1} / {0} 只"))),
+        ("daysOf", new(new("{1} of {0} day left", "还剩 {1} / {0} 天"), new("{1} of {0} days left", "还剩 {1} / {0} 天"))),
+        ("daysIn", new(new("{0} day left, in {1}", "还剩 {0} 天，在{1}"), new("{0} days left, in {1}", "还剩 {0} 天，在{1}"))),
+    };
+
     /// <summary>The words page.js reads by name, sent in the game's language and again when the translation changes.</summary>
-    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slrathubWords", Page);
+    public static readonly ExiledToolkit.Web.PageWords Words = new("window.__slrathubWords", Page, PageCounts);
 }

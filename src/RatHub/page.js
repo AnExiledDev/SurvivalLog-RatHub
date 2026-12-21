@@ -31,9 +31,17 @@
     return { game: false, home: false, filling: 0, cages: [], loose: [] };
   }
 
-  // The plugin sends the words in the game's language before every call, so a missing one is a bug; its key shows.
+  // The plugin sends the words in the game's language before every call, so a missing one is a bug; its key shows. A
+  // count (PageCounts) takes the line for its number, which goes first.
   function say(key) {
     var words = window.__slrathubWords || {};
+
+    if (words[key + '.one'] !== undefined && window.ExiledText) {
+      var args = Array.prototype.slice.call(arguments, 1);
+
+      return window.ExiledText.countNamed.apply(null, [words, key, Number(args[0])].concat(args.slice(1)));
+    }
+
     var text = words[key] || key;
 
     for (var i = 1; i < arguments.length; i++) text = text.split('{' + (i - 1) + '}').join(String(arguments[i]));
@@ -301,12 +309,12 @@
 
   function cageCard(cage, isTarget) {
     var card = act(el('div', 'rh-cage' + (isTarget ? ' rh-on' : '')), 'pick', cage.id);
-    var head = add(el('div', 'rh-ch'), el('b', '', cage.name), el('span', 'rh-n', say('count', cage.rats.length, cage.slots)));
+    var head = add(el('div', 'rh-ch'), el('b', '', cage.name), el('span', 'rh-n', say('count', cage.slots, cage.rats.length)));
 
     card.appendChild(head);
 
     cage.rats.forEach(function (rat) {
-      var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysOf', rat.days, rat.max), rat.days));
+      var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysOf', rat.max, rat.days), rat.days));
 
       card.appendChild(add(el('div', 'rh-row'), icon(rat.icon), name, button(say('take'), 'take', cage.id + '|' + rat.slot, true, 'rh-sm')));
     });
@@ -341,8 +349,7 @@
   }
 
   function looseRow(rat, target) {
-    var daysText = rat.days === 1 ? say('dayIn', rat.days, rat.place) : say('daysIn', rat.days, rat.place);
-    var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(daysText, rat.days));
+    var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysIn', rat.days, rat.place), rat.days));
     var row = add(el('div', 'rh-row rh-big'), icon(rat.icon), name);
 
     if (!rat.ok) return add(row, el('span', 'rh-badge', say('cantCage')));

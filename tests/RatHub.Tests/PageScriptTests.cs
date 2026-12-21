@@ -121,9 +121,21 @@ public class PageScriptTests
     {
         var text = Opened().Text("panel().textContent");
 
-        Assert.Contains("1 of 1 rats", text);
+        Assert.Contains("1 of 1 rat", text);
+        Assert.DoesNotContain("1 of 1 rats", text);
+        Assert.Contains("1 of 2 rats", text);
         Assert.Contains("0.5 of 10 days left", text);
         Assert.Contains("6 days left, in Wardrobe", text);
+    }
+
+    /// <summary>A day and a half is more than one day, and a rat that only lives one day has "1 of 1 day" left.</summary>
+    [Fact]
+    public void Days_with_a_decimal_and_a_one_day_life_read_right()
+    {
+        var text = Opened(new RatScene.Home(new[] { Cage(10, 2, InCage(0, 1f, 1f)) }, new[] { Loose(2, 1.5f) })).Text("panel().textContent");
+
+        Assert.Contains("1 of 1 day left", text);
+        Assert.Contains("1.5 days left, in your bag", text);
     }
 
     [Fact]

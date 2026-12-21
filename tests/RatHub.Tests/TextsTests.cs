@@ -26,6 +26,12 @@ public class TextsTests
         }
 
         foreach (var (_, phrase) in Texts.Page) yield return phrase;
+
+        foreach (var (_, counted) in Texts.PageCounts)
+        {
+            yield return counted.One;
+            yield return counted.Many;
+        }
     }
 
     private static string PageScriptText()
@@ -80,7 +86,7 @@ public class TextsTests
     public void Page_js_asks_only_for_words_the_plugin_sends_and_uses_every_one()
     {
         var asked = Regex.Matches(PageScriptText(), @"say\('([A-Za-z]+)'").Select(match => match.Groups[1].Value).ToHashSet();
-        var sent = Texts.Page.Select(word => word.Key).ToHashSet();
+        var sent = Texts.Page.Select(word => word.Key).Concat(Texts.PageCounts.Select(count => count.Name)).ToHashSet();
 
         Assert.Empty(asked.Except(sent));
         Assert.Empty(sent.Except(asked));
@@ -89,6 +95,8 @@ public class TextsTests
     [Fact]
     public void Page_keys_are_not_listed_twice()
     {
-        Assert.Equal(Texts.Page.Count, Texts.Page.Select(w => w.Key).Distinct().Count());
+        var keys = Texts.Page.Select(w => w.Key).Concat(Texts.PageCounts.SelectMany(count => new[] { count.Name, count.Name + ".one" })).ToList();
+
+        Assert.Equal(keys.Count, keys.Distinct().Count());
     }
 }

@@ -17,11 +17,11 @@ namespace RatHub;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.rathub";
-    private const string Version = "0.1.3";
+    private const string Version = "0.1.4";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings, UI size and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.34.0";
+    private const string ToolkitVersion = ">=0.39.0";
 
     private const string LogFileName = "rat-hub.log";
 
