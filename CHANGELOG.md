@@ -3,6 +3,8 @@
 ## 0.1.5
 
 - Made for Survival Log 1.2.24806.
+- Fixed: with `UninstallPrep` on and no room in your bag, the game's bag full message came back every few seconds.
+- Taking a rat out when your bag is too heavy now says so. It only said the bag was full.
 
 ## 0.1.4
 

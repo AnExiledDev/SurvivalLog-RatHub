@@ -19,7 +19,7 @@ public static class Texts
 
     public static readonly Phrase PutOne = new("{0} went into {1}.", "{0}已放进{1}。");
     public static readonly Phrase TookOne = new("{0} went to your bag.", "{0}已放进背包。");
-    public static readonly Phrase BagFull = new("Your bag is full, so the rat stays in the cage.", "背包已满，老鼠留在笼子里。");
+    public static readonly Phrase BagFull = new("Your bag is full or too heavy, so the rat stays in the cage.", "背包已满或超重，老鼠留在笼子里。");
     public static readonly Phrase CageFull = new("{0} is full.", "{0}已经满了。");
     public static readonly Phrase CageGone = new("That cage is gone.", "这个笼子已经不在了。");
     public static readonly Phrase RatGone = new("That rat is not there anymore.", "这只老鼠已经不在了。");

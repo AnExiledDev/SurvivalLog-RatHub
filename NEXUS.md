@@ -45,7 +45,7 @@ None known.
 
 [size=5]Uninstall[/size]
 If you never changed a cage size, delete [font=Courier New]RatHub.dll[/font] from the [font=Courier New]BepInEx\plugins[/font] folder.
-If you made a cage bigger, first turn on [font=Courier New]UninstallPrep[/font], load your save and go home. Every cage goes back to its normal size and the rats that no longer fit go to your bag. Then save, quit and delete the DLL. Power, food and lifespan need nothing.
+If you made a cage bigger, first turn on [font=Courier New]UninstallPrep[/font], load your save and go home. Every cage goes back to its normal size and the rats that no longer fit go to your bag. If a message says some rats are waiting, make room in your bag. Then save, quit and delete the DLL. Power, food and lifespan need nothing.
 
 [size=5]Configuration[/size]
 The window key is unbound by default, since the rat button opens the window. Set [font=Courier New]PanelKey[/font] to open it from the keyboard too. The key does nothing while you type in a text box. To change the key or the cage settings, edit [font=Courier New]BepInEx\config\com.dev.survivallog.rathub.cfg[/font] while the game is closed, or use the Mod Manager's Mods screen. The cfg file explains each setting in English and Chinese, and [url=https://github.com/AnExiledDev/SurvivalLog-RatHub/blob/main/CONFIG.md]CONFIG.md[/url] lists them all.
@@ -100,7 +100,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 
 [size=5]卸载[/size]
 如果从没改过笼子大小，直接从 [font=Courier New]BepInEx\plugins[/font] 文件夹中删除 [font=Courier New]RatHub.dll[/font]。
-如果把笼子调大过，先打开 [font=Courier New]UninstallPrep[/font]，读取存档并回家。所有笼子会恢复原本的大小，放不下的老鼠会放进背包。然后存档、退出游戏，再删除 DLL。发电量、食物和寿命不需要处理。
+如果把笼子调大过，先打开 [font=Courier New]UninstallPrep[/font]，读取存档并回家。所有笼子会恢复原本的大小，放不下的老鼠会放进背包。如果提示还有老鼠在等待，请在背包里腾出空间。然后存档、退出游戏，再删除 DLL。发电量、食物和寿命不需要处理。
 
 [size=5]配置[/size]
 窗口按键默认不绑定，因为老鼠按钮就能打开窗口。设置 [font=Courier New]PanelKey[/font] 后也可以用键盘打开。在输入框里打字时该按键不起作用。如需修改按键或老鼠笼设置，请在游戏关闭时编辑 [font=Courier New]BepInEx\config\com.dev.survivallog.rathub.cfg[/font]，或使用 Mod Manager 的「模组」界面。配置文件中每项设置都有中文说明，完整说明见 [url=https://github.com/AnExiledDev/SurvivalLog-RatHub/blob/main/CONFIG.md]CONFIG.md[/url]（英文）。

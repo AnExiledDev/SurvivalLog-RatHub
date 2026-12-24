@@ -40,13 +40,13 @@ internal sealed class UninstallPrep
 
         _nextCheckAt = now + CheckSeconds;
 
-        if (!GameRats.IsAtHomeNow()) return;
+        if (!GameRats.IsAtHomeNow() || GameRats.LoadedGame()?.Role is not { } role) return;
 
         var cages = GameRats.HomeCages();
         var waiting = 0;
         var moved = 0;
 
-        foreach (var (furniture, cage) in cages) moved += TakeExtras(furniture, cage, ref waiting);
+        foreach (var (furniture, cage) in cages) moved += TakeExtras(furniture, cage, role.InstanceId, ref waiting);
 
         if (moved > 0) _log($"uninstall prep: {moved} rats moved from oversized cages to the bag");
         if (waiting == _lastWaiting) return;
@@ -56,7 +56,7 @@ internal sealed class UninstallPrep
     }
 
     /// <summary>Moves the cage's extra rats to the bag; adds the ones that would not fit to <paramref name="waiting"/>.</summary>
-    private static int TakeExtras(Furniture furniture, RatCageComponent cage, ref int waiting)
+    private static int TakeExtras(Furniture furniture, RatCageComponent cage, long roleId, ref int waiting)
     {
         var normal = CageSizes.Game.For(cage.ElectricalFurnitureId) ?? cage.MaxMouseSlots;
         var moved = 0;
@@ -65,17 +65,21 @@ internal sealed class UninstallPrep
 
         while (GameRats.MouseCount(cage) > normal)
         {
-            var before = GameRats.MouseCount(cage);
+            var last = GameRats.MouseCount(cage) - 1;
 
-            furniture.OnRatCageMouseReturn(before - 1);
+            // The two steps of the game's OnRatCageMouseReturn. That one also shows its bag full message when the rat
+            // does not fit, which would come back at every check until there is room.
+            if (!Furniture.TryRestoreRatCageMouseToBag(roleId, cage.GetMice()[last])) break;
 
-            if (GameRats.MouseCount(cage) >= before) break;
+            cage.RemoveMouse(last);
+            if (GameRats.MouseCount(cage) > last) break;
 
             moved++;
         }
 
         waiting += Math.Max(0, GameRats.MouseCount(cage) - normal);
         CageTuning.Apply(cage);
+        if (moved > 0) furniture.NotifyRatCageUpdated();
 
         return moved;
     }
