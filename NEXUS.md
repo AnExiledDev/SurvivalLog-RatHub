@@ -2,6 +2,8 @@ Name: Rat Hub
 Summary: See every living rat in one window with how many days it has left, and move rats into your rat cages with one press. The rats closest to dying go in first. Settings let you change the power each caged rat makes, how many rats each cage holds, how much food they eat and how long they live. They all start at the game's normal values.
 
 Description (BBCode):
+[center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
+
 Every living rat in one window, with how many days each one has left. See every rat cage at home and the rats in it, and move rats into cages with one press. Press the rat button in the tool column on the left of the screen to open it, or set a key for it (PanelKey in the config, unbound by default).
 
 [size=5]Main features[/size]
@@ -26,7 +28,7 @@ None known.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the window.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -35,6 +37,7 @@ None known.
 [size=5]Installation[/size]
 [list=1]
 [*]Install [url=https://www.nexusmods.com/survivallog/mods/12]BepInEx[/url] [i](if no other mods were installed before, start the game once so BepInEx finishes setup, then quit)[/i].[/*]
+[*]Install [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url].[/*]
 [*]Download the zip from the Files tab.[/*]
 [*]Extract it into the game folder (the folder with [font=Courier New]SurvivalLog.exe[/font]). The zip holds a BepInEx folder, so the DLL lands in the right place. When asked, merge the folders. The result should be:
 [code]C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\RatHub.dll[/code][/*]
@@ -71,6 +74,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [/list]
 游戏不允许把吃剩的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
 
+支持英文和中文。
+
 [size=5]已知问题[/size]
 暂无。
 
@@ -78,7 +83,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 或更新版本。没有它本模组不会加载。打字时它让 Rat Hub 的按键不起作用。窗口关闭时，它把 Rat Hub 的消息显示为弹出通知。它让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，它的界面大小设置还能调整窗口的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
@@ -87,6 +92,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [size=5]安装[/size]
 [list=1]
 [*]安装 [url=https://www.nexusmods.com/survivallog/mods/12]BepInEx[/url] [i]（如果之前没有装过其他模组，先启动一次游戏，让 BepInEx 完成初始化，然后退出）[/i]。[/*]
+[*]安装 [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url]。[/*]
 [*]在「文件」页下载压缩包。[/*]
 [*]把压缩包解压到游戏目录（[font=Courier New]SurvivalLog.exe[/font] 所在的文件夹）。压缩包里带有 BepInEx 文件夹，DLL 会自动放到正确位置。如果提示合并文件夹，选择合并。解压后应为：
 [code]C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\RatHub.dll[/code][/*]
