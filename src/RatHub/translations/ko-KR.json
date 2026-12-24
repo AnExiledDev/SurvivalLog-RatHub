@@ -1,0 +1,327 @@
+{
+  "format": 1,
+  "language": "ko-KR",
+  "name": "한국어",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "RatHub.Texts.Source": {
+      "en": "Rat Hub",
+      "zh": "老鼠笼中心",
+      "text": "Rat Hub"
+    },
+    "RatHub.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "먼저 게임을 불러오세요."
+    },
+    "RatHub.Texts.NotReady": {
+      "en": "Can't move rats right now: {0}.",
+      "zh": "现在无法移动老鼠：{0}。",
+      "text": "지금은 쥐를 옮길 수 없습니다: {0}."
+    },
+    "RatHub.Texts.Away": {
+      "en": "you are away from home",
+      "zh": "你不在家中",
+      "text": "집에 있지 않습니다"
+    },
+    "RatHub.Texts.ReadFailed": {
+      "en": "the rats could not be read, see BepInEx/LogOutput.log",
+      "zh": "无法读取老鼠，详见 BepInEx/LogOutput.log",
+      "text": "쥐 정보를 읽을 수 없습니다. BepInEx/LogOutput.log를 확인하세요"
+    },
+    "RatHub.Texts.Failed": {
+      "en": "Rat Hub failed, see BepInEx/LogOutput.log.",
+      "zh": "Rat Hub 出错，详见 BepInEx/LogOutput.log。",
+      "text": "Rat Hub에 오류가 발생했습니다. BepInEx/LogOutput.log를 확인하세요."
+    },
+    "RatHub.Texts.Bag": {
+      "en": "your bag",
+      "zh": "背包",
+      "text": "가방"
+    },
+    "RatHub.Texts.Storage": {
+      "en": "storage",
+      "zh": "储物",
+      "text": "보관함"
+    },
+    "RatHub.Texts.PutOne": {
+      "en": "{0} went into {1}.",
+      "zh": "{0}已放进{1}。",
+      "text": "{0}을(를) {1}에 넣었습니다."
+    },
+    "RatHub.Texts.TookOne": {
+      "en": "{0} went to your bag.",
+      "zh": "{0}已放进背包。",
+      "text": "{0}을(를) 가방에 넣었습니다."
+    },
+    "RatHub.Texts.BagFull": {
+      "en": "Your bag is full or too heavy, so the rat stays in the cage.",
+      "zh": "背包已满或超重，老鼠留在笼子里。",
+      "text": "가방이 가득 찼거나 너무 무거워서 쥐가 쥐장에 그대로 있습니다."
+    },
+    "RatHub.Texts.CageFull": {
+      "en": "{0} is full.",
+      "zh": "{0}已经满了。",
+      "text": "{0}이(가) 가득 찼습니다."
+    },
+    "RatHub.Texts.CageGone": {
+      "en": "That cage is gone.",
+      "zh": "这个笼子已经不在了。",
+      "text": "그 쥐장은 이제 없습니다."
+    },
+    "RatHub.Texts.RatGone": {
+      "en": "That rat is not there anymore.",
+      "zh": "这只老鼠已经不在了。",
+      "text": "그 쥐는 이제 그곳에 없습니다."
+    },
+    "RatHub.Texts.CantCage": {
+      "en": "{0} can't go in a cage.",
+      "zh": "{0}不能放进笼子。",
+      "text": "{0}은(는) 쥐장에 넣을 수 없습니다."
+    },
+    "RatHub.Texts.Refused": {
+      "en": "The game would not put {0} in {1}.",
+      "zh": "游戏没有把{0}放进{1}。",
+      "text": "게임에서 {0}을(를) {1}에 넣지 못했습니다."
+    },
+    "RatHub.Texts.NothingToFill": {
+      "en": "No loose rats can go in a cage.",
+      "zh": "没有能放进笼子的老鼠。",
+      "text": "쥐장 밖에 있는 쥐 중 쥐장에 넣을 수 있는 쥐가 없습니다."
+    },
+    "RatHub.Texts.NoCages": {
+      "en": "No rat cages at home. Build one first.",
+      "zh": "家中没有老鼠笼。请先建造一个。",
+      "text": "집에 쥐장이 없습니다. 먼저 하나 만드세요."
+    },
+    "RatHub.Texts.AllFull": {
+      "en": "Every cage is full.",
+      "zh": "所有笼子都满了。",
+      "text": "모든 쥐장이 가득 찼습니다."
+    },
+    "RatHub.Texts.Filled.One": {
+      "en": "{0} rat went into a cage.",
+      "zh": "已把 {0} 只老鼠放进笼子。",
+      "text": "쥐 {0}마리를 쥐장에 넣었습니다."
+    },
+    "RatHub.Texts.Filled.Many": {
+      "en": "{0} rats went into cages.",
+      "zh": "已把 {0} 只老鼠放进笼子。",
+      "text": "쥐 {0}마리를 쥐장에 넣었습니다.",
+      "counts": {
+        "other": "쥐 {0}마리를 쥐장에 넣었습니다."
+      }
+    },
+    "RatHub.Texts.FillMissed.One": {
+      "en": "{0} rat could not go in.",
+      "zh": "{0} 只老鼠没能放进去。",
+      "text": "쥐 {0}마리는 넣지 못했습니다."
+    },
+    "RatHub.Texts.FillMissed.Many": {
+      "en": "{0} rats could not go in.",
+      "zh": "{0} 只老鼠没能放进去。",
+      "text": "쥐 {0}마리는 넣지 못했습니다.",
+      "counts": {
+        "other": "쥐 {0}마리는 넣지 못했습니다."
+      }
+    },
+    "RatHub.Texts.UninstallNeedsRoom.One": {
+      "en": "Rat Hub uninstall: make room in your bag for {0} more rat. It is from a cage holding more than the normal number.",
+      "zh": "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它来自装得比原本数量多的笼子。",
+      "text": "Rat Hub 제거: 가방에 쥐 {0}마리가 들어갈 자리를 더 만드세요. 원래 수보다 많이 들어 있는 쥐장에서 나온 쥐입니다."
+    },
+    "RatHub.Texts.UninstallNeedsRoom.Many": {
+      "en": "Rat Hub uninstall: make room in your bag for {0} more rats. They are from cages holding more than the normal number.",
+      "zh": "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它们来自装得比原本数量多的笼子。",
+      "text": "Rat Hub 제거: 가방에 쥐 {0}마리가 들어갈 자리를 더 만드세요. 원래 수보다 많이 들어 있는 쥐장에서 나온 쥐입니다.",
+      "counts": {
+        "other": "Rat Hub 제거: 가방에 쥐 {0}마리가 들어갈 자리를 더 만드세요. 원래 수보다 많이 들어 있는 쥐장에서 나온 쥐입니다."
+      }
+    },
+    "RatHub.Texts.UninstallDone": {
+      "en": "Rat Hub uninstall: every cage is back to its normal size. Save, quit, then remove the mod.",
+      "zh": "Rat Hub 卸载：所有笼子都已恢复原本大小。请保存并退出游戏，然后移除本模组。",
+      "text": "Rat Hub 제거: 모든 쥐장이 원래 크기로 돌아왔습니다. 저장하고 종료한 다음 모드를 제거하세요."
+    },
+    "RatHub.Texts.Page.subtitle": {
+      "en": "Every living rat at home and how long it has left",
+      "zh": "家中所有活着的老鼠和剩余寿命",
+      "text": "집에 있는 살아 있는 쥐 전체와 남은 수명"
+    },
+    "RatHub.Texts.Page.tip": {
+      "en": "Rat Hub: your rats and their cages",
+      "zh": "老鼠笼中心：你的老鼠和老鼠笼",
+      "text": "Rat Hub: 내 쥐와 쥐장"
+    },
+    "RatHub.Texts.Page.cages": {
+      "en": "Rat cages",
+      "zh": "老鼠笼",
+      "text": "쥐장"
+    },
+    "RatHub.Texts.Page.loose": {
+      "en": "Loose rats",
+      "zh": "笼外的老鼠",
+      "text": "쥐장 밖의 쥐"
+    },
+    "RatHub.Texts.Page.fill": {
+      "en": "Fill all cages",
+      "zh": "装满所有笼子",
+      "text": "모든 쥐장 채우기"
+    },
+    "RatHub.Texts.Page.filling": {
+      "en": "Filling cages, {0} to go",
+      "zh": "正在装笼，还剩 {0} 只",
+      "text": "쥐장 채우는 중, {0}마리 남음"
+    },
+    "RatHub.Texts.Page.take": {
+      "en": "Take out",
+      "zh": "取出",
+      "text": "꺼내기"
+    },
+    "RatHub.Texts.Page.put": {
+      "en": "Put in cage",
+      "zh": "放进笼子",
+      "text": "쥐장에 넣기"
+    },
+    "RatHub.Texts.Page.empty": {
+      "en": "Empty",
+      "zh": "空位",
+      "text": "비어 있음"
+    },
+    "RatHub.Texts.Page.goesTo": {
+      "en": "Rats go into: {0}",
+      "zh": "老鼠会放进：{0}",
+      "text": "쥐를 넣을 곳: {0}"
+    },
+    "RatHub.Texts.Page.pickCage": {
+      "en": "Click a cage to put rats in it.",
+      "zh": "点一个笼子，把老鼠放进去。",
+      "text": "쥐장을 클릭하면 그곳에 쥐를 넣습니다."
+    },
+    "RatHub.Texts.Page.cantCage": {
+      "en": "Can't go in a cage",
+      "zh": "不能放进笼子",
+      "text": "쥐장에 넣을 수 없음"
+    },
+    "RatHub.Texts.Page.noLoose": {
+      "en": "No live rats in your bag or storage.",
+      "zh": "背包和储物里没有活着的老鼠。",
+      "text": "가방이나 보관함에 살아 있는 쥐가 없습니다."
+    },
+    "RatHub.Texts.Page.escClose": {
+      "en": "Esc closes the window",
+      "zh": "按 Esc 关闭窗口",
+      "text": "Esc 키로 창 닫기"
+    },
+    "RatHub.Texts.Page.keyClose": {
+      "en": "{0} or Esc closes the window",
+      "zh": "按 {0} 或 Esc 关闭窗口",
+      "text": "{0} 또는 Esc 키로 창 닫기"
+    },
+    "RatHub.Texts.PageCounts.count.One": {
+      "en": "{1} of {0} rat",
+      "zh": "{1} / {0} 只",
+      "text": "쥐 {1}/{0}마리"
+    },
+    "RatHub.Texts.PageCounts.count.Many": {
+      "en": "{1} of {0} rats",
+      "zh": "{1} / {0} 只",
+      "text": "쥐 {1}/{0}마리",
+      "counts": {
+        "other": "쥐 {1}/{0}마리"
+      }
+    },
+    "RatHub.Texts.PageCounts.daysOf.One": {
+      "en": "{1} of {0} day left",
+      "zh": "还剩 {1} / {0} 天",
+      "text": "{0}일 중 {1}일 남음"
+    },
+    "RatHub.Texts.PageCounts.daysOf.Many": {
+      "en": "{1} of {0} days left",
+      "zh": "还剩 {1} / {0} 天",
+      "text": "{0}일 중 {1}일 남음",
+      "counts": {
+        "other": "{0}일 중 {1}일 남음"
+      }
+    },
+    "RatHub.Texts.PageCounts.daysIn.One": {
+      "en": "{0} day left, in {1}",
+      "zh": "还剩 {0} 天，在{1}",
+      "text": "{0}일 남음, 위치: {1}"
+    },
+    "RatHub.Texts.PageCounts.daysIn.Many": {
+      "en": "{0} days left, in {1}",
+      "zh": "还剩 {0} 天，在{1}",
+      "text": "{0}일 남음, 위치: {1}",
+      "counts": {
+        "other": "{0}일 남음, 위치: {1}"
+      }
+    },
+    "RatHub.about.Name": {
+      "en": "Rat Hub",
+      "zh": "老鼠笼中心",
+      "text": "Rat Hub"
+    },
+    "RatHub.about.Description": {
+      "en": "See every living rat at home in one window, with how many days each one has left, in its cage or loose in your bag and storage. Put a rat in a cage or take it out with one click, or press the Fill all cages button to fill every cage, the rats closest to dying first. Settings let you change the power each caged rat makes, how many rats each cage size holds, how much food they eat and how long they live in a cage. They all start at the normal game values. Open the window with the rat button on the left of the screen.",
+      "zh": "在一个窗口里查看家中所有活着的老鼠，以及每只还剩几天寿命，不管是在老鼠笼里，还是在背包和储物里。点一下就能把老鼠放进笼子或取出，或者按「装满所有笼子」一次装满所有笼子，剩余天数最少的先放。设置里可以修改每只笼中老鼠的发电量、每种笼子能装几只、吃多少食物，以及在笼中能活多久。所有设置默认都是游戏原本的数值。点屏幕左侧的老鼠按钮打开窗口。",
+      "text": "집에 있는 살아 있는 쥐를 한 창에서 모두 보고, 쥐장 안에 있든 가방이나 보관함에 있든 마리마다 며칠 남았는지 확인합니다. 클릭 한 번으로 쥐를 쥐장에 넣거나 꺼내고, '모든 쥐장 채우기' 버튼을 누르면 남은 날이 가장 적은 쥐부터 모든 쥐장을 채웁니다. 설정에서 쥐장 속 쥐 한 마리가 만드는 전력, 쥐장 크기별로 들어가는 쥐의 수, 쥐가 먹는 음식의 양, 쥐장에서 사는 기간을 바꿀 수 있습니다. 처음에는 모두 게임 기본값입니다. 창은 화면 왼쪽의 쥐 버튼으로 엽니다."
+    },
+    "RatHub.config.Cages.PowerPerRat": {
+      "en": "Power each rat in a rat cage makes. 6 is the normal game value.",
+      "zh": "老鼠笼里每只老鼠的发电量。6 是游戏原本的数值。",
+      "text": "쥐장 속 쥐 한 마리가 만드는 전력입니다. 게임 기본값은 6입니다."
+    },
+    "RatHub.config.Cages.SmallCageRats": {
+      "en": "How many rats the Small Rat Cage holds. 2 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「小型老鼠笼」能装几只老鼠。2 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "소형 쥐장에 들어가는 쥐의 수입니다. 게임 기본값은 2입니다. 값을 줄여도 이미 안에 있는 쥐는 나오지 않습니다."
+    },
+    "RatHub.config.Cages.MediumCageRats": {
+      "en": "How many rats the Medium Rat Cage holds. 4 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「中型老鼠笼」能装几只老鼠。4 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "중형 쥐장에 들어가는 쥐의 수입니다. 게임 기본값은 4입니다. 값을 줄여도 이미 안에 있는 쥐는 나오지 않습니다."
+    },
+    "RatHub.config.Cages.LargeCageRats": {
+      "en": "How many rats the Large Rat Cage holds. 8 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「大型老鼠笼」能装几只老鼠。8 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "대형 쥐장에 들어가는 쥐의 수입니다. 게임 기본값은 8입니다. 값을 줄여도 이미 안에 있는 쥐는 나오지 않습니다."
+    },
+    "RatHub.config.Cages.ExtraLargeCageRats": {
+      "en": "How many rats the Extra Large Rat Cage holds. 16 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「超大型老鼠笼」能装几只老鼠。16 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "초대형 쥐장에 들어가는 쥐의 수입니다. 게임 기본값은 16입니다. 값을 줄여도 이미 안에 있는 쥐는 나오지 않습니다."
+    },
+    "RatHub.config.Cages.FoodUse": {
+      "en": "How much food caged rats eat, times the normal amount. 1 is the normal game value, 0.5 is half and 2 is double.",
+      "zh": "笼中老鼠吃多少食物，按游戏原本食量的倍数计。1 是游戏原本的数值，0.5 是一半，2 是两倍。",
+      "text": "쥐장 속 쥐가 먹는 음식의 양이며, 평소 양에 대한 배수입니다. 게임 기본값은 1이고, 0.5는 절반, 2는 두 배입니다."
+    },
+    "RatHub.config.Cages.RatLifespan": {
+      "en": "How long rats live in a cage, times their normal life. 1 is the normal game value and 2 makes them live twice as long. A rat taken out of a cage goes back to its normal time left.",
+      "zh": "老鼠在笼中能活多久，按正常寿命的倍数计。1 是游戏原本的数值，2 是活两倍长。从笼中取出的老鼠恢复正常的剩余时间。",
+      "text": "쥐가 쥐장에서 사는 기간이며, 평소 수명에 대한 배수입니다. 게임 기본값은 1이고, 2면 두 배 오래 삽니다. 쥐장에서 꺼낸 쥐는 남은 기간이 평소대로 돌아갑니다."
+    },
+    "RatHub.config.Diagnostics.LogToFile": {
+      "en": "When true, what Rat Hub does is also written to BepInEx\\rat-hub.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Rat Hub 的操作也会写入 BepInEx\\rat-hub.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "true이면 Rat Hub가 한 일을 BepInEx\\rat-hub.log에도 기록하며, 이 파일은 게임을 다시 시작해도 남습니다. 문제를 신고할 때 켜세요."
+    },
+    "RatHub.config.General.PanelKey": {
+      "en": "Key that opens and closes the Rat Hub window. Unbound by default: the rat button in the tool column on the left of the screen opens the window. Set a key here to open it from the keyboard too.",
+      "zh": "打开和关闭 Rat Hub 窗口的按键。默认不绑定：屏幕左侧工具栏中的老鼠按钮可以打开窗口。在这里设置按键后，也可以用键盘打开。",
+      "text": "Rat Hub 창을 열고 닫는 키입니다. 기본으로는 지정되어 있지 않으며, 화면 왼쪽 도구 열의 쥐 버튼으로 창을 엽니다. 키보드로도 열려면 여기에 키를 지정하세요."
+    },
+    "RatHub.config.Interface.UiScale": {
+      "en": "How big Rat Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Rat Hub 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Rat Hub의 창, 패널, 메시지 크기(퍼센트)이며 75에서 200까지입니다. 0으로 설정하면 Exiled's Toolkit의 UiScale 설정을 대신 사용합니다."
+    },
+    "RatHub.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Rat Hub, then load your save and go home. Every cage goes back to its normal size, and the rats that no longer fit go to your bag. Make room in your bag if a toast says some are waiting. Then save the game, quit, and remove RatHub.dll. Power, food and lifespan need nothing.",
+      "zh": "移除 Rat Hub 之前请先打开此项，然后读取存档并回家。所有老鼠笼都会恢复原本的大小，放不下的老鼠会放进背包。如果提示有老鼠在等待，请腾出背包空间。然后存档、退出游戏，再删除 RatHub.dll。发电量、食物和寿命不需要处理。",
+      "text": "Rat Hub를 제거하기 전에 켜고, 세이브를 불러와 집으로 가세요. 모든 쥐장이 원래 크기로 돌아가고, 더 이상 들어가지 않는 쥐는 가방으로 옮겨집니다. 기다리는 쥐가 있다는 알림이 나오면 가방에 자리를 만드세요. 그다음 게임을 저장하고 종료한 뒤 RatHub.dll을 삭제하세요. 전력, 음식, 수명은 따로 할 일이 없습니다."
+    }
+  }
+}

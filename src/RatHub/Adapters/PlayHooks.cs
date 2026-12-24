@@ -6,8 +6,10 @@ namespace RatHub.Adapters;
 
 /// <summary>
 /// Tells the session when play starts and when it ends. AgentManager.StartBattle runs at every start of play: a load,
-/// a new game, a trip and the tutorial. GameSaveManager.BattleToMain runs when the player goes back to the main menu.
-/// The start runs in the middle of the game's load, so it only sets a mark and the session looks on the next frame.
+/// a new game, a trip and the tutorial. GameSaveManager.BattleToMain runs when the player leaves a save for the main
+/// menu, but not when they quit the tutorial. That does no harm: the button is not on the menu, and opening the window
+/// asks the game again. The start runs in the middle of the game's load, so it only sets a mark and the session looks on
+/// the next frame.
 /// </summary>
 internal static class PlayHooks
 {

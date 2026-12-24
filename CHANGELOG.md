@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+
 ## 0.1.6
 
 - Made for Survival Log 1.2.24806.

@@ -49,4 +49,7 @@
     <AssemblyMetadata Include="ModManager.Changelog" Value="https://github.com/AnExiledDev/SurvivalLog-RatHub/blob/main/CHANGELOG.md" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="translations\*.json" LogicalName="RatHub.translations.%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

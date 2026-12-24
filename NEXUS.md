@@ -18,7 +18,7 @@ Every living rat in one window, with how many days each one has left. See every 
 [/list]
 The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but leaves it where it is.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 None known.
@@ -74,7 +74,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [/list]
 游戏不允许把吃剩的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 暂无。

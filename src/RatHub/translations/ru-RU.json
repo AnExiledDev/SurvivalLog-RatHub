@@ -1,0 +1,345 @@
+{
+  "format": 1,
+  "language": "ru-RU",
+  "name": "Русский",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "RatHub.Texts.Source": {
+      "en": "Rat Hub",
+      "zh": "老鼠笼中心",
+      "text": "Rat Hub"
+    },
+    "RatHub.Texts.NoGame": {
+      "en": "Load a game first.",
+      "zh": "请先载入游戏。",
+      "text": "Сначала загрузите игру."
+    },
+    "RatHub.Texts.NotReady": {
+      "en": "Can't move rats right now: {0}.",
+      "zh": "现在无法移动老鼠：{0}。",
+      "text": "Сейчас нельзя переместить крыс: {0}."
+    },
+    "RatHub.Texts.Away": {
+      "en": "you are away from home",
+      "zh": "你不在家中",
+      "text": "вы не дома"
+    },
+    "RatHub.Texts.ReadFailed": {
+      "en": "the rats could not be read, see BepInEx/LogOutput.log",
+      "zh": "无法读取老鼠，详见 BepInEx/LogOutput.log",
+      "text": "не удалось прочитать данные о крысах, смотрите BepInEx/LogOutput.log"
+    },
+    "RatHub.Texts.Failed": {
+      "en": "Rat Hub failed, see BepInEx/LogOutput.log.",
+      "zh": "Rat Hub 出错，详见 BepInEx/LogOutput.log。",
+      "text": "В Rat Hub произошла ошибка. Смотрите BepInEx/LogOutput.log."
+    },
+    "RatHub.Texts.Bag": {
+      "en": "your bag",
+      "zh": "背包",
+      "text": "ваша сумка"
+    },
+    "RatHub.Texts.Storage": {
+      "en": "storage",
+      "zh": "储物",
+      "text": "хранилище"
+    },
+    "RatHub.Texts.PutOne": {
+      "en": "{0} went into {1}.",
+      "zh": "{0}已放进{1}。",
+      "text": "Крыса ({0}) теперь в клетке ({1})."
+    },
+    "RatHub.Texts.TookOne": {
+      "en": "{0} went to your bag.",
+      "zh": "{0}已放进背包。",
+      "text": "Крыса ({0}) теперь в вашей сумке."
+    },
+    "RatHub.Texts.BagFull": {
+      "en": "Your bag is full or too heavy, so the rat stays in the cage.",
+      "zh": "背包已满或超重，老鼠留在笼子里。",
+      "text": "Сумка заполнена или слишком тяжёлая, поэтому крыса остаётся в клетке."
+    },
+    "RatHub.Texts.CageFull": {
+      "en": "{0} is full.",
+      "zh": "{0}已经满了。",
+      "text": "Клетка заполнена: {0}."
+    },
+    "RatHub.Texts.CageGone": {
+      "en": "That cage is gone.",
+      "zh": "这个笼子已经不在了。",
+      "text": "Этой клетки больше нет."
+    },
+    "RatHub.Texts.RatGone": {
+      "en": "That rat is not there anymore.",
+      "zh": "这只老鼠已经不在了。",
+      "text": "Этой крысы там больше нет."
+    },
+    "RatHub.Texts.CantCage": {
+      "en": "{0} can't go in a cage.",
+      "zh": "{0}不能放进笼子。",
+      "text": "Эту крысу ({0}) нельзя посадить в клетку."
+    },
+    "RatHub.Texts.Refused": {
+      "en": "The game would not put {0} in {1}.",
+      "zh": "游戏没有把{0}放进{1}。",
+      "text": "Игра не дала посадить крысу ({0}) в клетку ({1})."
+    },
+    "RatHub.Texts.NothingToFill": {
+      "en": "No loose rats can go in a cage.",
+      "zh": "没有能放进笼子的老鼠。",
+      "text": "Вне клеток нет крыс, которых можно посадить в клетку."
+    },
+    "RatHub.Texts.NoCages": {
+      "en": "No rat cages at home. Build one first.",
+      "zh": "家中没有老鼠笼。请先建造一个。",
+      "text": "Дома нет крысиных клеток. Сначала постройте одну."
+    },
+    "RatHub.Texts.AllFull": {
+      "en": "Every cage is full.",
+      "zh": "所有笼子都满了。",
+      "text": "Все клетки заполнены."
+    },
+    "RatHub.Texts.Filled.One": {
+      "en": "{0} rat went into a cage.",
+      "zh": "已把 {0} 只老鼠放进笼子。",
+      "text": "{0} крыса посажена в клетку."
+    },
+    "RatHub.Texts.Filled.Many": {
+      "en": "{0} rats went into cages.",
+      "zh": "已把 {0} 只老鼠放进笼子。",
+      "text": "{0} крыс посажено в клетки.",
+      "counts": {
+        "one": "{0} крыса посажена в клетку.",
+        "few": "{0} крысы посажены в клетки.",
+        "many": "{0} крыс посажено в клетки.",
+        "other": "{0} крысы посажено в клетки."
+      }
+    },
+    "RatHub.Texts.FillMissed.One": {
+      "en": "{0} rat could not go in.",
+      "zh": "{0} 只老鼠没能放进去。",
+      "text": "{0} крысу не удалось посадить."
+    },
+    "RatHub.Texts.FillMissed.Many": {
+      "en": "{0} rats could not go in.",
+      "zh": "{0} 只老鼠没能放进去。",
+      "text": "{0} крыс не удалось посадить.",
+      "counts": {
+        "one": "{0} крысу не удалось посадить.",
+        "few": "{0} крысы не удалось посадить.",
+        "many": "{0} крыс не удалось посадить.",
+        "other": "{0} крысы не удалось посадить."
+      }
+    },
+    "RatHub.Texts.UninstallNeedsRoom.One": {
+      "en": "Rat Hub uninstall: make room in your bag for {0} more rat. It is from a cage holding more than the normal number.",
+      "zh": "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它来自装得比原本数量多的笼子。",
+      "text": "Удаление Rat Hub: освободите в сумке место ещё для {0} крысы. Она из клетки, где крыс больше обычного."
+    },
+    "RatHub.Texts.UninstallNeedsRoom.Many": {
+      "en": "Rat Hub uninstall: make room in your bag for {0} more rats. They are from cages holding more than the normal number.",
+      "zh": "Rat Hub 卸载：请在背包里再腾出 {0} 只老鼠的位置。它们来自装得比原本数量多的笼子。",
+      "text": "Удаление Rat Hub: освободите в сумке место ещё для {0} крыс. Они из клеток, где крыс больше обычного.",
+      "counts": {
+        "one": "Удаление Rat Hub: освободите в сумке место ещё для {0} крысы. Они из клеток, где крыс больше обычного.",
+        "few": "Удаление Rat Hub: освободите в сумке место ещё для {0} крыс. Они из клеток, где крыс больше обычного.",
+        "many": "Удаление Rat Hub: освободите в сумке место ещё для {0} крыс. Они из клеток, где крыс больше обычного.",
+        "other": "Удаление Rat Hub: освободите в сумке место ещё для {0} крысы. Они из клеток, где крыс больше обычного."
+      }
+    },
+    "RatHub.Texts.UninstallDone": {
+      "en": "Rat Hub uninstall: every cage is back to its normal size. Save, quit, then remove the mod.",
+      "zh": "Rat Hub 卸载：所有笼子都已恢复原本大小。请保存并退出游戏，然后移除本模组。",
+      "text": "Удаление Rat Hub: все клетки снова обычного размера. Сохранитесь, выйдите из игры, затем удалите мод."
+    },
+    "RatHub.Texts.Page.subtitle": {
+      "en": "Every living rat at home and how long it has left",
+      "zh": "家中所有活着的老鼠和剩余寿命",
+      "text": "Все живые крысы дома и сколько им осталось"
+    },
+    "RatHub.Texts.Page.tip": {
+      "en": "Rat Hub: your rats and their cages",
+      "zh": "老鼠笼中心：你的老鼠和老鼠笼",
+      "text": "Rat Hub: ваши крысы и их клетки"
+    },
+    "RatHub.Texts.Page.cages": {
+      "en": "Rat cages",
+      "zh": "老鼠笼",
+      "text": "Крысиные клетки"
+    },
+    "RatHub.Texts.Page.loose": {
+      "en": "Loose rats",
+      "zh": "笼外的老鼠",
+      "text": "Крысы вне клеток"
+    },
+    "RatHub.Texts.Page.fill": {
+      "en": "Fill all cages",
+      "zh": "装满所有笼子",
+      "text": "Заполнить все клетки"
+    },
+    "RatHub.Texts.Page.filling": {
+      "en": "Filling cages, {0} to go",
+      "zh": "正在装笼，还剩 {0} 只",
+      "text": "Заполняем клетки, осталось крыс: {0}"
+    },
+    "RatHub.Texts.Page.take": {
+      "en": "Take out",
+      "zh": "取出",
+      "text": "Забрать"
+    },
+    "RatHub.Texts.Page.put": {
+      "en": "Put in cage",
+      "zh": "放进笼子",
+      "text": "В клетку"
+    },
+    "RatHub.Texts.Page.empty": {
+      "en": "Empty",
+      "zh": "空位",
+      "text": "Пусто"
+    },
+    "RatHub.Texts.Page.goesTo": {
+      "en": "Rats go into: {0}",
+      "zh": "老鼠会放进：{0}",
+      "text": "Крысы попадут в: {0}"
+    },
+    "RatHub.Texts.Page.pickCage": {
+      "en": "Click a cage to put rats in it.",
+      "zh": "点一个笼子，把老鼠放进去。",
+      "text": "Нажмите на клетку, чтобы сажать крыс в неё."
+    },
+    "RatHub.Texts.Page.cantCage": {
+      "en": "Can't go in a cage",
+      "zh": "不能放进笼子",
+      "text": "Нельзя посадить в клетку"
+    },
+    "RatHub.Texts.Page.noLoose": {
+      "en": "No live rats in your bag or storage.",
+      "zh": "背包和储物里没有活着的老鼠。",
+      "text": "В сумке и хранилище нет живых крыс."
+    },
+    "RatHub.Texts.Page.escClose": {
+      "en": "Esc closes the window",
+      "zh": "按 Esc 关闭窗口",
+      "text": "Esc закрывает окно"
+    },
+    "RatHub.Texts.Page.keyClose": {
+      "en": "{0} or Esc closes the window",
+      "zh": "按 {0} 或 Esc 关闭窗口",
+      "text": "{0} или Esc закрывает окно"
+    },
+    "RatHub.Texts.PageCounts.count.One": {
+      "en": "{1} of {0} rat",
+      "zh": "{1} / {0} 只",
+      "text": "{1} из {0} крысы"
+    },
+    "RatHub.Texts.PageCounts.count.Many": {
+      "en": "{1} of {0} rats",
+      "zh": "{1} / {0} 只",
+      "text": "{1} из {0} крыс",
+      "counts": {
+        "one": "{1} из {0} крысы",
+        "few": "{1} из {0} крыс",
+        "many": "{1} из {0} крыс",
+        "other": "{1} из {0} крысы"
+      }
+    },
+    "RatHub.Texts.PageCounts.daysOf.One": {
+      "en": "{1} of {0} day left",
+      "zh": "还剩 {1} / {0} 天",
+      "text": "Осталось {1} из {0} дня"
+    },
+    "RatHub.Texts.PageCounts.daysOf.Many": {
+      "en": "{1} of {0} days left",
+      "zh": "还剩 {1} / {0} 天",
+      "text": "Осталось {1} из {0} дней",
+      "counts": {
+        "one": "Осталось {1} из {0} дня",
+        "few": "Осталось {1} из {0} дней",
+        "many": "Осталось {1} из {0} дней",
+        "other": "Осталось {1} из {0} дня"
+      }
+    },
+    "RatHub.Texts.PageCounts.daysIn.One": {
+      "en": "{0} day left, in {1}",
+      "zh": "还剩 {0} 天，在{1}",
+      "text": "Остался {0} день, место: {1}"
+    },
+    "RatHub.Texts.PageCounts.daysIn.Many": {
+      "en": "{0} days left, in {1}",
+      "zh": "还剩 {0} 天，在{1}",
+      "text": "Осталось {0} дней, место: {1}",
+      "counts": {
+        "one": "Остался {0} день, место: {1}",
+        "few": "Осталось {0} дня, место: {1}",
+        "many": "Осталось {0} дней, место: {1}",
+        "other": "Осталось {0} дня, место: {1}"
+      }
+    },
+    "RatHub.about.Name": {
+      "en": "Rat Hub",
+      "zh": "老鼠笼中心",
+      "text": "Rat Hub"
+    },
+    "RatHub.about.Description": {
+      "en": "See every living rat at home in one window, with how many days each one has left, in its cage or loose in your bag and storage. Put a rat in a cage or take it out with one click, or press the Fill all cages button to fill every cage, the rats closest to dying first. Settings let you change the power each caged rat makes, how many rats each cage size holds, how much food they eat and how long they live in a cage. They all start at the normal game values. Open the window with the rat button on the left of the screen.",
+      "zh": "在一个窗口里查看家中所有活着的老鼠，以及每只还剩几天寿命，不管是在老鼠笼里，还是在背包和储物里。点一下就能把老鼠放进笼子或取出，或者按「装满所有笼子」一次装满所有笼子，剩余天数最少的先放。设置里可以修改每只笼中老鼠的发电量、每种笼子能装几只、吃多少食物，以及在笼中能活多久。所有设置默认都是游戏原本的数值。点屏幕左侧的老鼠按钮打开窗口。",
+      "text": "Все живые крысы дома в одном окне: сколько дней осталось каждой, в клетке она, в сумке или в хранилище. Посадить крысу в клетку или забрать её можно одним нажатием, а кнопка «Заполнить все клетки» заполняет все клетки, начиная с крыс, которым осталось меньше всего. В настройках можно изменить, сколько энергии даёт каждая крыса в клетке, сколько крыс помещается в клетку каждого размера, сколько еды они едят и сколько живут в клетке. Изначально всё как в обычной игре. Окно открывает кнопка с крысой в левой части экрана."
+    },
+    "RatHub.config.Cages.PowerPerRat": {
+      "en": "Power each rat in a rat cage makes. 6 is the normal game value.",
+      "zh": "老鼠笼里每只老鼠的发电量。6 是游戏原本的数值。",
+      "text": "Сколько энергии даёт каждая крыса в крысиной клетке. В обычной игре 6."
+    },
+    "RatHub.config.Cages.SmallCageRats": {
+      "en": "How many rats the Small Rat Cage holds. 2 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「小型老鼠笼」能装几只老鼠。2 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "Сколько крыс помещается в малую крысиную клетку. В обычной игре 2. Если уменьшить число, крысы, которые уже внутри, там и останутся."
+    },
+    "RatHub.config.Cages.MediumCageRats": {
+      "en": "How many rats the Medium Rat Cage holds. 4 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「中型老鼠笼」能装几只老鼠。4 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "Сколько крыс помещается в среднюю крысиную клетку. В обычной игре 4. Если уменьшить число, крысы, которые уже внутри, там и останутся."
+    },
+    "RatHub.config.Cages.LargeCageRats": {
+      "en": "How many rats the Large Rat Cage holds. 8 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「大型老鼠笼」能装几只老鼠。8 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "Сколько крыс помещается в большую крысиную клетку. В обычной игре 8. Если уменьшить число, крысы, которые уже внутри, там и останутся."
+    },
+    "RatHub.config.Cages.ExtraLargeCageRats": {
+      "en": "How many rats the Extra Large Rat Cage holds. 16 is the normal game value. Making it smaller never takes out rats already inside.",
+      "zh": "「超大型老鼠笼」能装几只老鼠。16 是游戏原本的数值。改小不会把已在笼中的老鼠取出。",
+      "text": "Сколько крыс помещается в очень большую крысиную клетку. В обычной игре 16. Если уменьшить число, крысы, которые уже внутри, там и останутся."
+    },
+    "RatHub.config.Cages.FoodUse": {
+      "en": "How much food caged rats eat, times the normal amount. 1 is the normal game value, 0.5 is half and 2 is double.",
+      "zh": "笼中老鼠吃多少食物，按游戏原本食量的倍数计。1 是游戏原本的数值，0.5 是一半，2 是两倍。",
+      "text": "Сколько еды едят крысы в клетках. Это множитель обычного количества: 1 как в обычной игре, 0.5 вдвое меньше, 2 вдвое больше."
+    },
+    "RatHub.config.Cages.RatLifespan": {
+      "en": "How long rats live in a cage, times their normal life. 1 is the normal game value and 2 makes them live twice as long. A rat taken out of a cage goes back to its normal time left.",
+      "zh": "老鼠在笼中能活多久，按正常寿命的倍数计。1 是游戏原本的数值，2 是活两倍长。从笼中取出的老鼠恢复正常的剩余时间。",
+      "text": "Сколько крысы живут в клетке. Это множитель обычного срока жизни: 1 как в обычной игре, при 2 они живут вдвое дольше. Если забрать крысу из клетки, оставшийся срок снова станет обычным."
+    },
+    "RatHub.config.Diagnostics.LogToFile": {
+      "en": "When true, what Rat Hub does is also written to BepInEx\\rat-hub.log, which is kept between game starts. Turn it on when reporting a problem.",
+      "zh": "设为 true 时，Rat Hub 的操作也会写入 BepInEx\\rat-hub.log，该文件在重启游戏后保留。报告问题时再打开。",
+      "text": "Если true, действия Rat Hub также записываются в BepInEx\\rat-hub.log, и этот файл сохраняется между запусками игры. Включайте, когда сообщаете о проблеме."
+    },
+    "RatHub.config.General.PanelKey": {
+      "en": "Key that opens and closes the Rat Hub window. Unbound by default: the rat button in the tool column on the left of the screen opens the window. Set a key here to open it from the keyboard too.",
+      "zh": "打开和关闭 Rat Hub 窗口的按键。默认不绑定：屏幕左侧工具栏中的老鼠按钮可以打开窗口。在这里设置按键后，也可以用键盘打开。",
+      "text": "Клавиша, которая открывает и закрывает окно Rat Hub. По умолчанию не задана: окно открывает кнопка с крысой в столбце инструментов в левой части экрана. Задайте клавишу здесь, чтобы открывать окно и с клавиатуры."
+    },
+    "RatHub.config.Interface.UiScale": {
+      "en": "How big Rat Hub's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Rat Hub 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Размер окон, панелей и сообщений Rat Hub в процентах, от 75 до 200. Поставьте 0, чтобы использовать настройку UiScale из Exiled's Toolkit."
+    },
+    "RatHub.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Rat Hub, then load your save and go home. Every cage goes back to its normal size, and the rats that no longer fit go to your bag. Make room in your bag if a toast says some are waiting. Then save the game, quit, and remove RatHub.dll. Power, food and lifespan need nothing.",
+      "zh": "移除 Rat Hub 之前请先打开此项，然后读取存档并回家。所有老鼠笼都会恢复原本的大小，放不下的老鼠会放进背包。如果提示有老鼠在等待，请腾出背包空间。然后存档、退出游戏，再删除 RatHub.dll。发电量、食物和寿命不需要处理。",
+      "text": "Включите это перед удалением Rat Hub, затем загрузите сохранение и идите домой. Все клетки снова станут обычного размера, а крысы, которые больше не помещаются, попадут в сумку. Если уведомление говорит, что крысы ждут, освободите место в сумке. Затем сохраните игру, выйдите и удалите RatHub.dll. С энергией, едой и сроком жизни делать ничего не нужно."
+    }
+  }
+}
