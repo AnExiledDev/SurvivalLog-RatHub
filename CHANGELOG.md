@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Made for Survival Log 1.2.24806.
+- The mod no longer checks every second whether a save is loaded. It looks once when you load a save, start a new game or go on a trip.
+- Changing the window key now updates the key on the rat button right away.
+
 ## 0.1.5
 
 - Made for Survival Log 1.2.24806.

@@ -33,6 +33,16 @@ internal sealed class GameRats
 
     public static bool IsLive => LoadedGame() != null;
 
+    /// <summary>Whether a game is loaded, or null while the game is still putting the world together.</summary>
+    public static bool? LiveState()
+    {
+        var world = GameSingleton.Existing<BattleLogicWorld>();
+
+        if (world?._GameTimeManager == null || world._AgentManager?.GetLeadingRole() == null || GameSingleton.Existing<ConfigManager>() == null) return null;
+
+        return IsLive;
+    }
+
     public static bool IsAtHomeNow() => LoadedGame() is { } game && IsAtHome(game.Agents);
 
     public RatScene Read()

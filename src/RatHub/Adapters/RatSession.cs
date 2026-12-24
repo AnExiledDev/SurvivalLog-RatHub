@@ -20,8 +20,6 @@ internal sealed class RatSession
     private const string WindowName = "RatHub.panel";
 
     private const float RefreshSeconds = 1f;
-    private const float LiveSeconds = 1f;
-    private const float LiveOffset = 0.25f;
 
     private static readonly Func<bool> IsTyping = () => ExiledToolkit.Typing.IsActive || GameKeys.IsGameTyping;
 
@@ -32,17 +30,18 @@ internal sealed class RatSession
     private readonly Action<string> _log;
     private readonly Func<bool> _isPanelKeyDown;
     private readonly FillRun _fill = new();
+    private readonly PlayWatch _play;
 
     private string _shownView = "";
     private float _nextRefreshAt;
-    private float _nextLiveAt = LiveOffset;
     private bool? _sentLive;
     private bool _isOpen;
 
-    public RatSession(GameRats game, RatPage page, Func<KeyCode> panelKey, Action<string> log)
+    public RatSession(GameRats game, RatPage page, PlayWatch play, Func<KeyCode> panelKey, Action<string> log)
     {
         _game = game;
         _page = page;
+        _play = play;
         _panelKey = panelKey;
         _log = log;
         _isPanelKeyDown = () => Input.GetKeyDown(_panelKey());
@@ -56,7 +55,7 @@ internal sealed class RatSession
 
         while (_messages.TryTake(out var message)) HandleSafely(PageCommand.Parse(message));
 
-        if (now >= _nextLiveAt) SendLive(now);
+        FollowPlay(now);
 
         var panelKey = _panelKey();
 
@@ -141,7 +140,7 @@ internal sealed class RatSession
                 _log("page script ready");
                 _page.ForgetWords();
                 _sentLive = null;
-                _nextLiveAt = 0f;
+                SendLive();
                 ReopenAfterReload();
                 return;
             case PageCommand.NoScript:
@@ -207,28 +206,55 @@ internal sealed class RatSession
         _page.Status(outcome.Text, _isOpen, outcome.IsDone ? ToastKind.Info : ToastKind.Error);
     }
 
-    /// <summary>
-    /// Tells the page whether a game is loaded, so the HUD button shows only then, and which key opens the window. Sent
-    /// when that changes; a reloaded page starts blank, so its ready message has it sent again.
-    /// </summary>
-    private void SendLive(float now)
+    /// <summary>The window key changed, so the page needs its new name. A page that is not up yet gets it once it is ready.</summary>
+    public void KeyChanged()
     {
-        _nextLiveAt += LiveSeconds;
+        if (_sentLive == null) return;
 
-        if (_nextLiveAt <= now) _nextLiveAt = now + LiveSeconds;
+        _sentLive = null;
+        SendLive();
+    }
 
-        var isLive = GameRats.IsLive;
-
-        if (!isLive) _fill.Clear();
-        if (_sentLive == isLive) return;
-
-        if (_page.Live(isLive, KeyName()))
+    /// <summary>Looks at the game only after play starts or ends. A trip is a start too, so it shuts the window.</summary>
+    private void FollowPlay(float now)
+    {
+        if (PlayHooks.TakeStart())
         {
-            _sentLive = isLive;
-            _log($"HUD button {(isLive ? "shown" : "hidden")}");
+            _play.Started();
+            _fill.Clear();
+            Close();
         }
 
-        if (!isLive) Close();
+        if (PlayHooks.TakeEnd())
+        {
+            _play.Ended();
+            SendLive();
+        }
+
+        if (!_play.IsDue(now)) return;
+
+        _play.Answer(GameRats.LiveState());
+        SendLive();
+    }
+
+    /// <summary>
+    /// Tells the page whether a game is loaded, so the HUD button shows only then, and which key opens the window. Sent
+    /// when that changes; a page that was not up yet gets it when it says it is ready.
+    /// </summary>
+    private void SendLive()
+    {
+        var isLive = _play.IsLive;
+
+        if (!isLive)
+        {
+            _fill.Clear();
+            Close();
+        }
+
+        if (_sentLive == isLive || !_page.Live(isLive, KeyName())) return;
+
+        _sentLive = isLive;
+        _log($"HUD button {(isLive ? "shown" : "hidden")}");
     }
 
     private string KeyName() => _panelKey() == KeyCode.None ? "" : _panelKey().ToString();

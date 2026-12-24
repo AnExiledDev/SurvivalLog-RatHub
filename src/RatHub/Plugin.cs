@@ -17,7 +17,7 @@ namespace RatHub;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.rathub";
-    private const string Version = "0.1.5";
+    private const string Version = "0.1.6";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings, UI size and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -71,13 +71,20 @@ public sealed class Plugin : BasePlugin
         var hooks = new PatchKit(new Harmony(Guid), log.Write);
         var tuning = new CageTuning(log.Write);
         var uninstall = new UninstallPrep(log.Write);
-        var session = new RatSession(new GameRats(log.Write), new RatPage(log.Write), () => panelKey.Value, log.Write);
 
         log.Write($"===== Rat Hub {Version} started");
+
+        var play = new PlayWatch(PlayHooks.Apply(hooks));
+        var session = new RatSession(new GameRats(log.Write), new RatPage(log.Write), play, () => panelKey.Value, log.Write);
+
         Adapters.GameKeys.Apply(hooks);
         CageHooks.Apply(hooks, log.Write);
 
-        LiveSettings.Watch(() => log.Write($"window key {panelKey.Value}"), panelKey);
+        LiveSettings.Watch(() =>
+        {
+            log.Write($"window key {panelKey.Value}");
+            session.KeyChanged();
+        }, panelKey);
 
         LiveSettings.Watch(() =>
         {
