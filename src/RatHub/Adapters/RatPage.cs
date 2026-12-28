@@ -24,7 +24,7 @@ internal sealed class RatPage
         _page = new WebPage(typeof(RatPage).Assembly, ScriptResource, Global, PageCommand.Prefix + "noscript", log)
         {
             Words = Texts.Words.Script,
-            ToolkitScripts = new[] { WebPage.Text },
+            ToolkitScripts = new[] { WebPage.Text, WebPage.Look },
             CheckOffset = 0.6f,
         };
     }

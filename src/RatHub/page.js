@@ -1,7 +1,8 @@
 // Rat Hub's web half. Runs in Root.html, the document every game page iframe sits in. Draws the window over all of
-// them in the warm gold look of the other mod windows: the rat cages at home on the left with the rats in them, and the
-// live rats in the bag and storage on the right. It also puts a rat button in the HUD's tool column through Exiled's
-// Toolkit. Talks to the plugin through the Toolkit's send ("slmod|rathub|<verb>") and is driven by window.__slrathub.
+// them in the look the mods share (ExiledLook): the live rats in the bag and storage on the left, and the rat cages at
+// home on the right with their rats, power and food. It also puts a rat button in the HUD's tool column through
+// Exiled's Toolkit. Talks to the plugin through the Toolkit's send ("slmod|rathub|<verb>") and is driven by
+// window.__slrathub. A refresh keeps every node and writes only what changed.
 (function () {
   if (window.__slrathub) return;
 
@@ -13,10 +14,16 @@
   var BUSY_TIMEOUT_MS = 5000;
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var RAT_PATH = 'M4 15c0-4 3.2-7 7.2-7 1 0 1.9.2 2.7.5A3 3 0 0 1 20 10a3 3 0 0 1-1.7 2.7c.5.7.7 1.4.7 2.3 0 .6-.4 1-1 1H5c-.6 0-1-.4-1-1zm0 2c-1.7 0-3 1.3-3 3h2c0-.6.4-1 1-1h3v-2z';
-  var LOCAL = { pick: true };
-  var SCROLLERS = ['rh-cages', 'rh-loose'];
+  var BOLT_PATH = 'M13 2 4 14h6l-1 8 9-12h-6z';
+  // How many cages and loose rats are drawn at first, and how many more each time the end of the list comes near.
+  var CAGE_STEP = 8;
+  var LOOSE_STEP = 30;
+  // The game's reasons for a cage making no power, by number: [word, pill colour].
+  var STOPS = [['run', ' good'], ['noRats', ''], ['noFood', ' bad'], ['mains', ''], ['battery', '']];
+  // What a feed changes, by the plugin's number.
+  var FEEDS = ['feed0', 'feed1', 'feed2'];
 
-  var state = { data: emptyData(), isOpen: false, isLive: false, key: '', picked: 0 };
+  var state = { data: emptyData(), isOpen: false, isLive: false, key: '', picked: 0, cages: CAGE_STEP, loose: LOOSE_STEP };
   var ui = null;
   var isBusy = false;
   var busyTimer = 0;
@@ -70,12 +77,12 @@
   }
 
   function el(tag, className, text) {
-    var node = document.createElement(tag);
+    return look().el(document, tag, className, text);
+  }
 
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
-
-    return node;
+  // The shared look, which the plugin sends ahead of this script.
+  function look() {
+    return window.ExiledLook;
   }
 
   function add(parent) {
@@ -94,21 +101,12 @@
     return node;
   }
 
-  function button(text, action, args, isEnabled, extraClass) {
-    var node = act(el('button', 'rh-btn' + (extraClass ? ' ' + extraClass : ''), text), action, args);
-
-    if (!isEnabled) node.disabled = true;
-
-    return node;
-  }
-
   function svg(path) {
     var node = document.createElementNS(SVG_NS, 'svg');
     var shape = document.createElementNS(SVG_NS, 'path');
 
     node.setAttribute('viewBox', '0 0 24 24');
-    node.setAttribute('class', 'rh-svg');
-    shape.setAttribute('d', path);
+        shape.setAttribute('d', path);
     shape.setAttribute('fill', 'currentColor');
     node.appendChild(shape);
 
@@ -116,81 +114,117 @@
   }
 
   var CSS = [
-    '#rh-root{--rh-accent:#FFC83A;--rh-glow:rgba(255,200,58,.35);--rh-text:#f0e8d8;--rh-text2:#cbbfa8;--rh-text3:#a89a82;--rh-line:rgba(220,188,120,.2);--rh-soft:rgba(220,188,120,.11);--rh-card:rgba(70,58,44,.55);--rh-red:#e53935;position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(10,6,2,.45);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--rh-text);user-select:none}',
-    '#rh-root *{box-sizing:border-box}',
-    '.rh-plate{position:relative;width:min(1400px,96vw);height:min(780px,92vh);display:flex;flex-direction:column;gap:12px;padding:18px 22px;border-radius:4px;border:1px solid rgba(220,188,120,.28);background:radial-gradient(ellipse at 15% 0%,rgba(150,100,40,.3),transparent 55%),linear-gradient(180deg,#3a3129 0%,#2b241d 55%,#241e18 100%);box-shadow:0 30px 90px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,230,180,.08)}',
-    '.rh-plate::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 10%,var(--rh-accent) 50%,transparent 90%);opacity:.6}',
-    '.rh-svg{width:15px;height:15px;flex:none}',
-    '.rh-hd{display:flex;align-items:center;gap:16px}',
-    '.rh-logo{width:40px;height:40px;flex:none;border-radius:4px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffd25a,#e8a91c);border:1px solid #ffd36a;color:#2a1f10;box-shadow:0 0 14px rgba(255,200,58,.25)}',
-    '.rh-logo .rh-svg{width:26px;height:26px}',
-    '.rh-ttl{font-size:26px;letter-spacing:6px;color:#fff;line-height:1;white-space:nowrap}',
-    '.rh-ttl small{display:block;font-size:12px;letter-spacing:1px;color:var(--rh-text3);margin-top:5px}',
-    '.rh-sp{flex:1}',
-    '.rh-body{flex:1;min-height:0;display:flex;gap:12px}',
-    '.rh-well{flex:1;min-width:0;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(58,48,38,.75),rgba(44,36,28,.75));border:1px solid var(--rh-line);border-radius:4px;min-height:0;overflow:hidden}',
-    '.rh-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}',
-    '.rh-list::-webkit-scrollbar{width:6px}',
-    '.rh-list::-webkit-scrollbar-thumb{background:rgba(255,200,58,.35);border-radius:3px}',
-    '.rh-sect{font-size:15px;font-weight:700;letter-spacing:3px;color:var(--rh-accent);text-shadow:0 0 12px var(--rh-glow);display:flex;align-items:center;gap:10px;padding:14px 16px 8px;text-transform:uppercase}',
-    '.rh-sect::before{content:"";width:4px;height:16px;background:var(--rh-accent);box-shadow:0 0 8px var(--rh-glow)}',
-    '.rh-sect::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,200,58,.25),transparent)}',
-    '.rh-btn{font:inherit;font-size:13px;color:var(--rh-text);padding:6px 12px;border-radius:4px;border:1px solid var(--rh-line);background:linear-gradient(180deg,rgba(92,78,60,.9),rgba(66,55,42,.92));cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}',
-    '.rh-btn:hover:not(:disabled){border-color:var(--rh-accent);background:linear-gradient(180deg,rgba(110,90,58,.95),rgba(80,64,40,.95))}',
-    '.rh-btn:disabled{opacity:.4;cursor:default}',
-    '.rh-btn.rh-sm{font-size:12px;padding:3px 9px}',
-    '.rh-btn.rh-x{width:30px;height:30px;padding:0;font-size:18px;justify-content:center}',
-    '.rh-btn.rh-gold{color:#2a1f10;font-weight:700;border-color:#ffd36a;background:linear-gradient(180deg,#ffd25a,#e8a91c)}',
-    '.rh-btn.rh-gold:hover:not(:disabled){background:linear-gradient(180deg,#ffdf80,#f0b52a)}',
-    '.rh-bulk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 12px 10px}',
-    '.rh-cage{border-radius:4px;background:var(--rh-card);border:1px solid var(--rh-soft);padding:8px 10px;display:flex;flex-direction:column;gap:5px;cursor:pointer}',
-    '.rh-cage:hover{border-color:rgba(255,200,58,.45)}',
-    '.rh-cage.rh-on{border-color:var(--rh-accent);box-shadow:0 0 12px rgba(255,200,58,.18)}',
-    '.rh-ch{display:flex;align-items:center;gap:10px}',
-    '.rh-ch b{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '.rh-n{font-size:13px;color:var(--rh-accent);font-weight:600;white-space:nowrap}',
-    '.rh-row{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:4px;background:rgba(20,14,8,.3)}',
-    '.rh-row.rh-big{padding:8px 10px;background:var(--rh-card);border:1px solid var(--rh-soft)}',
-    '.rh-ico{width:28px;height:28px;flex:none;object-fit:contain}',
-    '.rh-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
-    '.rh-nm b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '.rh-nm small{font-size:12px;color:var(--rh-text3)}',
-    '.rh-nm small.rh-low{color:#ff8a80}',
-    '.rh-empty{font-size:12px;color:var(--rh-text3);padding:3px 8px}',
-    '.rh-badge{flex:none;font-size:11px;padding:2px 7px;border-radius:3px;background:rgba(255,255,255,.08);color:var(--rh-text3);white-space:nowrap}',
-    '.rh-note{padding:16px;color:var(--rh-text3);font-size:14px;text-align:center}',
-    '.rh-hint{padding:0 16px 8px;font-size:12px;color:var(--rh-text3)}',
-    '.rh-foot{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--rh-text3);border-top:1px solid var(--rh-soft);padding-top:10px}',
-    '.rh-status{flex:1;color:var(--rh-text2)}'
+    '#rh-root{z-index:2147483000}',
+    '.rh-plate{width:min(1400px,96vw);height:min(800px,92vh)}',
+    '.rh-note{display:flex;flex:1}',
+    '.rh-side{width:380px}',
+    '.rh-side .ex-go{margin-right:8px}',
+    '.rh-goes{min-height:34px;margin-right:8px}',
+    '.rh-loose>.ex-row{min-height:50px;margin-bottom:4px}',
+    '.rh-loose .ex-two>*,.rh-cage .ex-two>small{white-space:normal}',
+    '.rh-cage{display:flex;gap:16px;margin-bottom:8px}',
+    '.rh-facts{display:flex;flex-direction:column;flex:none;gap:7px;width:286px}',
+    '.rh-top{display:flex;align-items:center;gap:10px}',
+    '.rh-top>img{width:44px;height:44px;flex:none;object-fit:contain}',
+    '.rh-top .ex-name{font-size:15px;overflow-wrap:anywhere}',
+    '.rh-top>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}',
+    '.rh-power{display:flex;align-items:center;gap:6px}',
+    '.rh-power svg,.rh-plate .ex-fig svg{width:16px;height:16px;flex:none;color:#ffc933}',
+    '.rh-power span{flex:1;min-width:0}',
+    '.rh-food{display:flex;align-items:center;gap:8px}',
+    '.rh-bonus{display:flex;flex-direction:column;gap:2px;font-size:12px}',
+    '.rh-bonus:empty{display:none}',
+    '.rh-bonus>div{display:flex;justify-content:space-between;gap:8px}',
+    '.rh-pets{display:flex;align-items:center;gap:8px;font-size:12px}',
+    '.rh-pets span{flex:1;min-width:0;color:#d9cfc0}',
+    '.rh-in{display:flex;flex-direction:column;flex:1;gap:8px;min-width:0}',
+    '.rh-in .ex-h em{margin-left:auto}',
+    '.rh-rats{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:6px}',
+    '.rh-rat{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 8px 4px 5px;border:0;border-radius:8px;background:#17130f;color:inherit;font:inherit;text-align:left;cursor:pointer;contain:content}',
+    '.rh-rat:hover{background:#40372d}',
+    '.rh-rat>img{width:40px;height:40px;flex:none;object-fit:contain}',
+    '.rh-rat .rh-out{display:none;color:#ffc933}',
+    '.rh-rat:hover .rh-out{display:block}',
+    '.rh-rat:hover .rh-left{display:none}',
+    '.rh-rat .ex-bar{margin-top:4px}',
+    '.rh-free{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed #40372d;border-radius:8px;color:#a9a196;font-size:12px}'
   ].join('\n');
 
   function build() {
     if (ui && document.body.contains(ui.root)) return;
 
-    var root = el('div');
+    var root = el('div', 'ex-ui ex-mask');
     root.id = 'rh-root';
-    var plate = el('div', 'rh-plate unity-interactive');
-    var head = el('div', 'rh-hd');
-    var body = el('div', 'rh-body');
-    var foot = el('div', 'rh-foot');
-    var status = el('div', 'rh-status');
-    var keys = el('div');
+    root.style.display = 'none';
 
-    add(foot, status, keys);
-    add(plate, head, body, foot);
-    root.appendChild(plate);
+    ui = {
+      root: root, plate: el('div', 'ex-win rh-plate unity-interactive'), title: el('div', 'ex-title'), sub: el('div', 'ex-sub'),
+      figs: el('div', 'ex-figs'), power: figure(svg(BOLT_PATH)), caged: figure(), hungry: figure(), dying: figure(),
+      body: el('div', 'ex-cols'), note: el('div', 'ex-note'), status: el('div', 'ex-say'), keys: el('div')
+    };
 
+    look().cls(ui.hungry, 'ex-fig ex-bad');
+    look().cls(ui.dying, 'ex-fig ex-bad');
+    ui.home = buildHome();
+    ui.away = add(el('div', 'rh-note'), ui.note);
+    add(ui.figs, ui.power, ui.caged, ui.hungry, ui.dying);
+
+    var head = add(el('div', 'ex-head'), add(el('div', 'ex-logo'), svg(RAT_PATH)), add(el('div'), ui.title, ui.sub), el('div', 'ex-gap'), ui.figs, act(el('button', 'ex-x', 'X'), 'close'));
+
+    add(ui.plate, head, ui.body, add(el('div', 'ex-foot'), ui.status, ui.keys));
+    root.appendChild(ui.plate);
     document.body.appendChild(root);
     root.addEventListener('click', onClick);
     // Clicks inside the window must not reach the game pages underneath; the mask itself closes nothing on purpose.
     root.addEventListener('mousedown', function (e) { e.stopPropagation(); });
 
-    ui = { root: root, plate: plate, head: head, body: body, status: status, keys: keys };
-
     if (etk) dressPanel();
   }
 
+  function figure(icon) {
+    var node = el('div', 'ex-fig');
+
+    node.say = el('span');
+
+    return add(node, icon, node.say);
+  }
+
+  // The two columns. They stay built while the player is away, out of the window.
+  function buildHome() {
+    var side = el('div', 'ex-side rh-side');
+    var main = el('div', 'ex-main');
+
+    ui.looseHead = el('span');
+    ui.looseCount = el('em');
+    ui.fill = act(el('button', 'ex-go'), 'fill');
+    ui.goes = el('div', 'ex-soft rh-goes');
+    ui.noLoose = el('div', 'ex-note');
+    ui.loose = el('div', 'ex-scroll rh-loose');
+    ui.cagesHead = el('span');
+    ui.hint = el('em');
+    ui.noCages = el('div', 'ex-note');
+    ui.cages = el('div', 'ex-scroll rh-cages');
+
+    add(side, add(el('div', 'ex-h'), ui.looseHead, ui.looseCount), ui.fill, ui.goes, ui.noLoose, ui.loose);
+    add(main, add(el('div', 'ex-h'), ui.cagesHead, ui.hint), ui.noCages, ui.cages);
+
+    ui.moreLoose = look().grow(ui.loose, function () { drawMore('loose', LOOSE_STEP); });
+    ui.moreCages = look().grow(ui.cages, function () { drawMore('cages', CAGE_STEP); });
+
+    return [side, main];
+  }
+
+  function drawMore(name, step) {
+    if (!state.isOpen || state[name] >= (state.data[name] || []).length) return;
+
+    state[name] += step;
+
+    if (name === 'loose') renderLoose(targetCage());
+    else renderCages(targetCage());
+  }
+
   function dressPanel() {
+    look().dress(document);
     etk.addStyle(document, 'rh-style', CSS);
     etk.size(ui.root, { mod: UI_SIZE_NAME, fit: ui.plate });
   }
@@ -207,7 +241,7 @@
     var action = target.getAttribute('data-act');
     var args = target.getAttribute('data-args');
 
-    if (LOCAL[action]) {
+    if (action === 'pick') {
       state.picked = Number(args);
       render();
 
@@ -224,10 +258,6 @@
     sendAction(args ? action + '|' + args : action);
   }
 
-  function sect(text) {
-    return el('div', 'rh-sect', text);
-  }
-
   function hasRoom(cage) {
     return cage.rats.length < cage.slots;
   }
@@ -237,134 +267,281 @@
   function targetCage() {
     var cages = state.data.cages || [];
     var picked = cages.filter(function (cage) { return cage.id === state.picked && hasRoom(cage); })[0];
-    var first = cages.filter(hasRoom)[0];
-    var cage = picked || first;
 
-    return cage || null;
+    return picked || cages.filter(hasRoom)[0] || null;
   }
 
   function render() {
-    var scrolls = {};
+    var data = state.data;
+    var isHome = !!(data.game && data.home);
 
-    SCROLLERS.forEach(function (name) {
-      var node = ui.body.querySelector('.' + name);
-
-      if (node) scrolls[name] = node.scrollTop || 0;
-    });
-
-    renderHead();
-    ui.body.textContent = '';
-
-    if (!state.data.game) ui.body.appendChild(add(el('div', 'rh-well'), el('div', 'rh-note', say('noGame'))));
-    else if (!state.data.home) ui.body.appendChild(add(el('div', 'rh-well'), el('div', 'rh-note', state.data.note || say('noGame'))));
-    else add(ui.body, cageWell(), looseWell());
-
-    SCROLLERS.forEach(function (name) {
-      var node = ui.body.querySelector('.' + name);
-
-      if (node && scrolls[name]) node.scrollTop = scrolls[name];
-    });
-
+    look().text(ui.title, say('title'));
+    look().text(ui.sub, say('subtitle'));
+    renderFigures(isHome);
     renderKeys();
+    showBody(isHome ? ui.home : [ui.away]);
+
+    if (!isHome) {
+      look().text(ui.note, data.game && data.note || say('noGame'));
+
+      return;
+    }
+
+    var target = targetCage();
+
+    renderLoose(target);
+    renderCages(target);
   }
 
-  function renderHead() {
-    var ttl = add(el('div', 'rh-ttl', say('title')), el('small', '', say('subtitle')));
+  function showBody(nodes) {
+    if (nodes[0].parentNode === ui.body) return;
 
-    ui.head.textContent = '';
-    add(ui.head, add(el('div', 'rh-logo'), svg(RAT_PATH)), ttl, el('div', 'rh-sp'), button('X', 'close', null, true, 'rh-x'));
+    ui.body.textContent = '';
+    nodes.forEach(function (node) { ui.body.appendChild(node); });
   }
 
-  function icon(src) {
-    if (!src) return null;
+  // ===== The figures along the top =====
 
-    var node = el('img', 'rh-ico');
-    node.src = src;
+  function renderFigures(isHome) {
+    var cages = isHome ? state.data.cages || [] : [];
+    var rats = 0;
+    var power = 0;
+    var hungry = 0;
+    var dying = 0;
 
-    return node;
+    cages.forEach(function (cage) {
+      rats += cage.rats.length;
+
+      if (cage.stop === 0) power += cage.power;
+      if (cage.stop === 2) hungry++;
+
+      dying += cage.rats.filter(function (rat) { return rat.days < 1; }).length;
+    });
+
+    fill(ui.power, cages.some(function (cage) { return cage.stop !== undefined; }), say('power', tenth(power)));
+    fill(ui.caged, cages.length > 0, say('caged', rats));
+    fill(ui.hungry, hungry > 0, say('hungry', hungry));
+    fill(ui.dying, dying > 0, say('dying', dying));
   }
 
-  // Days on screen as the plugin rounded them. Under a day left shows red, as the rat is about to die.
-  function daysLine(text, days) {
-    return el('small', days < 1 ? 'rh-low' : '', text);
+  function fill(node, isShown, text) {
+    look().show(node, isShown);
+    look().text(node.say, text);
+  }
+
+  function tenth(n) {
+    return Math.round(n * 10) / 10;
   }
 
   // ===== The cages =====
 
-  function cageWell() {
+  function renderCages(target) {
     var cages = state.data.cages || [];
-    var well = el('div', 'rh-well');
-    var list = el('div', 'rh-list rh-cages');
-    var target = targetCage();
 
-    add(well, sect(say('cages')));
+    look().text(ui.cagesHead, say('cages'));
+    look().text(ui.hint, cages.length ? say('pickCage') + ' ' + say('takeHint') : '');
+    look().show(ui.noCages, !cages.length);
+    look().text(ui.noCages, say('noCages'));
+    look().show(ui.cages, cages.length > 0);
+    look().list(ui.cages, cages.slice(0, state.cages), idOf, makeCage, function (card, cage) { drawCage(card, cage, !!target && target.id === cage.id); });
 
-    if (cages.length === 0) list.appendChild(el('div', 'rh-note', say('noCages')));
-    else well.appendChild(el('div', 'rh-hint', say('pickCage')));
-
-    cages.forEach(function (cage) { list.appendChild(cageCard(cage, target && target.id === cage.id)); });
-
-    return add(well, list);
+    if (state.cages < cages.length) ui.moreCages.again();
   }
 
-  function cageCard(cage, isTarget) {
-    var card = act(el('div', 'rh-cage' + (isTarget ? ' rh-on' : '')), 'pick', cage.id);
-    var head = add(el('div', 'rh-ch'), el('b', '', cage.name), el('span', 'rh-n', say('count', cage.slots, cage.rats.length)));
+  function idOf(thing) {
+    return thing.id;
+  }
 
-    card.appendChild(head);
+  function makeCage() {
+    var card = act(el('div'), 'pick');
+    var top = el('div', 'rh-top');
+    var facts = el('div', 'rh-facts');
+    var part = card.rhBits = {
+      icon: el('img'), name: el('div', 'ex-name'), pill: el('span'), power: el('div', 'rh-power'), makes: el('span'), each: el('small', 'ex-soft'),
+      food: el('div', 'rh-food'), meal: el('div'), mealIcon: el('img'), foodDays: el('b'), foodText: el('small'), eating: el('small'),
+      bonus: el('div', 'rh-bonus'), pets: el('div', 'rh-pets'), petText: el('span'), petSwitch: act(el('button'), 'pets'),
+      count: el('span'), rats: el('div', 'rh-rats'), free: el('div', 'rh-free')
+    };
 
-    cage.rats.forEach(function (rat) {
-      var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysOf', rat.max, rat.days), rat.days));
+    part.rats.appendChild(part.free);
+    part.rats.__exEnd = part.free;
+    add(top, part.icon, add(el('div'), part.name, part.pill));
+    add(part.power, svg(BOLT_PATH), part.makes, part.each);
+    add(part.food, add(part.meal, part.mealIcon), add(el('div', 'ex-two'), part.foodDays, part.foodText, part.eating));
+    add(part.pets, part.petText, part.petSwitch);
+    add(facts, top, part.power, part.food, part.bonus, part.pets);
 
-      card.appendChild(add(el('div', 'rh-row'), icon(rat.icon), name, button(say('take'), 'take', cage.id + '|' + rat.slot, true, 'rh-sm')));
+    return add(card, facts, add(el('div', 'rh-in'), add(el('div', 'ex-h'), part.count), part.rats));
+  }
+
+  function drawCage(card, cage, isTarget) {
+    var part = card.rhBits;
+
+    look().cls(card, 'ex-card act rh-cage' + (isTarget ? ' on' : ''));
+    look().attr(card, 'data-args', cage.id);
+    look().img(part.icon, cage.icon);
+    look().text(part.name, cage.name);
+    look().text(part.count, say('count', cage.slots, cage.rats.length));
+    look().show(part.free, hasRoom(cage));
+    look().text(part.free, say('free', cage.slots - cage.rats.length));
+    look().list(part.rats, cage.rats, ratKey, makeRat, function (node, rat) { drawRat(node, rat, cage.id); });
+    drawWork(part, cage);
+  }
+
+  // Everything but the rats. A cage the plugin could not read these for comes without them.
+  function drawWork(part, cage) {
+    var isKnown = cage.stop !== undefined;
+    var stop = STOPS[cage.stop] || STOPS[1];
+    var hasRats = cage.rats.length > 0;
+
+    look().show(part.pill, isKnown);
+    look().show(part.power, isKnown && hasRats);
+    look().show(part.food, isKnown);
+    look().show(part.pets, isKnown && cage.hasPet);
+
+    if (!isKnown) {
+      look().list(part.bonus, [], bonusKey, makeBonus, drawBonus);
+
+      return;
+    }
+
+    look().cls(part.pill, 'ex-pill' + stop[1]);
+    look().text(part.pill, say(stop[0]));
+    look().text(part.makes, say(cage.stop === 0 ? 'power' : 'could', cage.power));
+    look().text(part.each, say('each', cage.each));
+    drawFood(part, cage, hasRats);
+    look().list(part.bonus, bonuses(cage), bonusKey, makeBonus, drawBonus);
+    look().text(part.petText, say('pets'));
+    look().cls(part.petSwitch, 'ex-sw' + (cage.pets ? ' on' : ''));
+    look().attr(part.petSwitch, 'data-args', cage.id + '|' + (cage.pets ? 0 : 1));
+  }
+
+  function drawFood(part, cage, hasRats) {
+    var meal = cage.eating;
+    var isOut = cage.stop === 2 || !cage.food;
+    var isLow = hasRats && !isOut && cage.foodDays > 0 && cage.foodDays < 1;
+
+    look().cls(part.meal, 'ex-ic sm' + (meal ? '' : ' none'));
+    look().img(part.mealIcon, meal && meal.icon);
+    look().text(part.foodDays, isOut ? say('noFood') : cage.foodDays > 0 ? say('foodDays', cage.foodDays) : say('satiety', cage.food));
+    look().cls(part.foodDays, isOut && hasRats ? 'ex-bad' : isLow ? 'ex-warn' : '');
+    look().show(part.foodText, !isOut && cage.foodDays > 0);
+    look().text(part.foodText, say('satiety', cage.food));
+    look().show(part.eating, !!meal);
+    look().text(part.eating, meal ? say('eating', meal.name) + ' (' + Math.round(meal.left * 100) + '%)' : '');
+  }
+
+  // What raises the cage's numbers right now, as [what it does, how long is left].
+  function bonuses(cage) {
+    var lines = (cage.feeds || []).map(function (feed) {
+      return [say(FEEDS[feed.kind], feed.percent), feed.hours < 48 ? say('hours', feed.hours) : say('days', Math.floor(feed.hours / 24))];
     });
 
-    if (hasRoom(cage)) card.appendChild(el('div', 'rh-empty', say('empty') + ' x' + (cage.slots - cage.rats.length)));
+    if (cage.cat > 0) lines.unshift([say(cage.catHere ? 'catHere' : 'catHome', cage.cat), '']);
 
-    return card;
+    return lines;
+  }
+
+  function bonusKey(line) {
+    return line[0];
+  }
+
+  function makeBonus() {
+    return add(el('div', 'ex-good'), el('span'), el('small', 'ex-soft'));
+  }
+
+  function drawBonus(node, line) {
+    look().text(node.firstChild, line[0]);
+    look().text(node.lastChild, line[1]);
+  }
+
+  function ratKey(rat) {
+    return rat.slot;
+  }
+
+  // The whole tile takes the rat out. Pointing at it swaps the days for "Take out".
+  function makeRat() {
+    var node = act(el('button', 'rh-rat'), 'take');
+    var part = node.rhBits = { icon: el('img'), name: el('b'), left: el('small'), out: el('small', 'rh-out'), bar: el('div') };
+
+    add(part.bar, el('i'));
+
+    return add(node, part.icon, add(el('div', 'ex-two'), part.name, part.left, part.out, part.bar));
+  }
+
+  function drawRat(node, rat, cageId) {
+    var part = node.rhBits;
+    var share = rat.max > 0 ? rat.days / rat.max : 0;
+    var tone = rat.days < 1 ? ' bad' : share < 0.25 ? ' warn' : '';
+
+    look().attr(node, 'data-args', cageId + '|' + rat.slot);
+    look().img(part.icon, rat.icon);
+    look().text(part.name, rat.name);
+    look().text(part.left, say('daysOf', rat.max, rat.days));
+    look().cls(part.left, 'rh-left' + daysTone(rat.days));
+    look().text(part.out, say('take'));
+    look().cls(part.bar, 'ex-bar' + tone);
+    look().bar(part.bar, share);
+  }
+
+  // Under a day left shows red, as the rat is about to die.
+  function daysTone(days) {
+    return days < 1 ? ' ex-bad' : '';
   }
 
   // ===== The loose rats =====
 
-  function looseWell() {
+  function renderLoose(target) {
     var data = state.data;
     var loose = data.loose || [];
-    var well = el('div', 'rh-well');
-    var list = el('div', 'rh-list rh-loose');
-    var target = targetCage();
-    var canFill = !!target && loose.some(function (rat) { return rat.ok; }) && !(data.filling > 0);
-    var bulk = add(el('div', 'rh-bulk'), button(say('fill'), 'fill', target ? target.id : null, canFill, 'rh-gold'));
+    var isFilling = data.filling > 0;
+    var canFill = !!target && !isFilling && loose.some(function (rat) { return rat.ok; });
 
-    if (data.filling > 0) bulk.appendChild(el('span', 'rh-n', say('filling', data.filling)));
-    else if (target) bulk.appendChild(el('span', 'rh-hint', say('goesTo', target.name)));
-    else if ((data.cages || []).length > 0) bulk.appendChild(el('span', 'rh-hint', say('allFull')));
+    look().text(ui.looseHead, say('loose'));
+    look().text(ui.looseCount, loose.length || '');
+    look().text(ui.fill, say('fill'));
+    look().off(ui.fill, !canFill);
+    look().attr(ui.fill, 'data-args', target ? target.id : null);
+    look().text(ui.goes, isFilling ? say('filling', data.filling) : target ? say('goesTo', target.name) : (data.cages || []).length ? say('allFull') : '');
+    look().show(ui.noLoose, !loose.length);
+    look().text(ui.noLoose, say('noLoose'));
+    look().show(ui.loose, loose.length > 0);
+    look().list(ui.loose, loose.slice(0, state.loose), idOf, makeLoose, function (row, rat) { drawLoose(row, rat, target); });
 
-    add(well, sect(say('loose')), bulk);
-
-    if (loose.length === 0) list.appendChild(el('div', 'rh-note', say('noLoose')));
-
-    loose.forEach(function (rat) { list.appendChild(looseRow(rat, target)); });
-
-    return add(well, list);
+    if (state.loose < loose.length) ui.moreLoose.again();
   }
 
-  function looseRow(rat, target) {
-    var name = add(el('div', 'rh-nm'), el('b', '', rat.name), daysLine(say('daysIn', rat.days, rat.place), rat.days));
-    var row = add(el('div', 'rh-row rh-big'), icon(rat.icon), name);
+  function makeLoose() {
+    var row = el('div', 'ex-row');
+    var part = row.rhBits = { icon: el('img'), name: el('b'), left: el('small'), put: act(el('button', 'ex-btn'), 'put') };
 
-    if (!rat.ok) return add(row, el('span', 'rh-badge', say('cantCage')));
+    return add(row, part.icon, add(el('div', 'ex-two'), part.name, part.left), part.put);
+  }
 
-    return add(row, button(say('put'), 'put', target ? rat.id + '|' + target.id : null, !!target, 'rh-sm'));
+  function drawLoose(row, rat, target) {
+    var part = row.rhBits;
+
+    look().img(part.icon, rat.icon);
+    look().text(part.name, rat.name);
+    look().text(part.left, say('daysIn', rat.days, rat.place) + (rat.ok ? '' : '. ' + say('cantCage')));
+    look().cls(part.left, daysTone(rat.days));
+    look().show(part.put, rat.ok);
+    look().text(part.put, say('put'));
+    look().attr(part.put, 'data-act', rat.ok ? 'put' : null);
+    look().off(part.put, !target || !rat.ok);
+    look().attr(part.put, 'data-args', target && rat.ok ? rat.id + '|' + target.id : null);
   }
 
   function renderKeys() {
-    ui.keys.textContent = state.key ? say('keyClose', state.key) : say('escClose');
+    look().text(ui.keys, state.key ? say('keyClose', state.key) : say('escClose'));
   }
 
   function open(data) {
     build();
     state.data = data || state.data;
     state.isOpen = true;
+    state.cages = CAGE_STEP;
+    state.loose = LOOSE_STEP;
     ui.status.textContent = '';
     ui.root.style.display = 'flex';
     render();

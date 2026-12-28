@@ -19,8 +19,9 @@ internal sealed class PageScript
         _engine.Execute(Resource("RatHub.Tests.FakePage.js"));
         _engine.Execute(Resource("ExiledToolkit.api.js"));
 
-        // The plugin sends the Toolkit's text.js along with page.js.
+        // The plugin sends the Toolkit's text.js and look.js along with page.js.
         _engine.Execute(Resource("ExiledToolkit.text.js"));
+        _engine.Execute(Resource("ExiledToolkit.look.js"));
         _engine.Execute(Texts.Words.Script(isChinese: false));
         _engine.Execute(Resource("RatHub.page.js"));
         Hear();

@@ -101,6 +101,36 @@ internal sealed class GameRats
         }
     }
 
+    /// <summary>The switch on the game's cage panel for whether pets put the rats they catch in this cage.</summary>
+    public Outcome LetPets(long cageId, bool isAllowed)
+    {
+        var isChinese = GameLanguage.IsChinese();
+
+        try
+        {
+            var game = LoadedGame();
+
+            if (game == null) return new Outcome(false, Texts.NoGame.Pick(isChinese));
+
+            var (_, config, agents, _) = game.Value;
+
+            if (!IsHome(agents)) return new Outcome(false, Texts.NotReady.Say(isChinese, Texts.Away.Pick(isChinese)));
+            if (CageOf(agents, cageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
+
+            cage.Furniture.OnRatCageSetPetPut(isAllowed);
+
+            var name = FurnitureName(config, cage.Furniture.AgentConfigId) ?? "";
+
+            return new Outcome(true, (isAllowed ? Texts.PetsOn : Texts.PetsOff).Say(isChinese, name));
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("setting whether pets put rats in a cage", ex);
+
+            return new Outcome(false, Texts.Failed.Pick(isChinese));
+        }
+    }
+
     internal static (BattleLogicWorld World, ConfigManager Config, AgentManager Agents, LeadingRole Role)? LoadedGame()
     {
         var world = GameSingleton.Existing<BattleLogicWorld>();
@@ -133,12 +163,12 @@ internal sealed class GameRats
         var numbered = CageNames.Numbered(names);
         var cages = new List<Cage>(found.Count);
 
-        for (var i = 0; i < found.Count; i++) cages.Add(ReadCage(config, found[i].Furniture, found[i].Component, numbered[i], lifespan));
+        for (var i = 0; i < found.Count; i++) cages.Add(ReadCage(world, config, found[i].Furniture, found[i].Component, numbered[i], lifespan));
 
         return new RatScene.Home(cages, ReadLoose(world, config, role.InstanceId, isChinese));
     }
 
-    private Cage ReadCage(ConfigManager config, Furniture furniture, RatCageComponent component, string name, Multiplier lifespan)
+    private Cage ReadCage(BattleLogicWorld world, ConfigManager config, Furniture furniture, RatCageComponent component, string name, Multiplier lifespan)
     {
         var rats = new List<CagedRat>();
         var mice = component.GetMice();
@@ -156,7 +186,51 @@ internal sealed class GameRats
             rats.Add(new CagedRat(slot, mouse.ConfigId, ItemName(config, item, mouse.ConfigId), ItemIcon(item), Lifespan.CagedDays(mouse.RemainLifeSeconds, lifespan, cageBonus), Lifespan.CagedMaxDays(life, lifespan, cageBonus)));
         }
 
-        return new Cage(furniture.InstanceId, name, component.MaxMouseSlots, rats);
+        return new Cage(furniture.InstanceId, name, component.MaxMouseSlots, rats)
+        {
+            Icon = FurnitureIcon(config, furniture.AgentConfigId),
+            Work = ReadWork(world, config, furniture, component),
+        };
+    }
+
+    /// <summary>
+    /// The numbers the game's cage panel shows. If they can't be read the rats still show, without them.
+    /// </summary>
+    private CageWork? ReadWork(BattleLogicWorld world, ConfigManager config, Furniture furniture, RatCageComponent component)
+    {
+        try
+        {
+            var panel = furniture.BuildRatCagePanelData();
+
+            if (panel == null) return null;
+
+            var power = world._PowerManager?.GetRatCageOutput(furniture, component) ?? panel.GenTotal;
+            var stop = panel.IsRunning ? CageStop.Running : (CageStop)panel.StopReason;
+            var feeds = new List<FeedBonus>(3);
+
+            if (panel.FeedPowerPct > 0) feeds.Add(new FeedBonus(FeedKind.Power, panel.FeedPowerPct, panel.FeedPowerHours));
+            if (panel.FeedFoodPct > 0) feeds.Add(new FeedBonus(FeedKind.Food, panel.FeedFoodPct, panel.FeedFoodHours));
+            if (panel.FeedLifePct > 0) feeds.Add(new FeedBonus(FeedKind.Life, panel.FeedLifePct, panel.FeedLifeHours));
+
+            return new CageWork(stop, power, panel.PerMousePower, panel.FoodPool, panel.AvailDays, ReadMeal(world, config, panel), panel.CatBonusPct, panel.CatWatching, feeds, panel.PetSwitchShow, panel.PetPutAllowed);
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("reading a cage's power and food", ex);
+
+            return null;
+        }
+    }
+
+    private Meal? ReadMeal(BattleLogicWorld world, ConfigManager config, RatCagePanelData panel)
+    {
+        var item = panel.ConsumeHeadItemId == 0 ? null : world._ItemManager?.GetItemData(panel.ConsumeHeadItemId);
+
+        if (item == null) return null;
+
+        var row = ItemRow(config, item.ItemConfigId);
+
+        return new Meal(ItemName(config, row, item.ItemConfigId), ItemIcon(row), 1f - panel.ConsumeHeadPct);
     }
 
     /// <summary>
@@ -327,6 +401,13 @@ internal sealed class GameRats
         if (rows == null || !rows.TryGetValue(furnitureConfigId, out var row)) return null;
 
         return GameNames.NonEmpty(GameNames.Translate(config, row?.Name));
+    }
+
+    private string? FurnitureIcon(ConfigManager config, int furnitureConfigId)
+    {
+        var rows = config._Config_Furniture_Dict;
+
+        return rows != null && rows.TryGetValue(furnitureConfigId, out var row) && row != null ? Icons().Resolve(GameNames.NonEmpty(row.ICON)) : null;
     }
 
     private static Config_Item? ItemRow(ConfigManager config, int configId)

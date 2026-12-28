@@ -9,6 +9,8 @@ Every living rat in one window, with how many days each one has left. See every 
 [size=5]Main features[/size]
 [list]
 [*][b]Every rat at a glance[/b]: each cage at home with its rats, their days left out of their full life, and its empty spots. A rat with less than a day left is marked in red.[/*]
+[*][b]Power and food for every cage[/b]: if it is generating and why not, how much power it makes, how many days its food will last, what the rats are eating, and any bonus from your cat or special feed. The top of the window adds up your rat power and warns you when a cage has no food.[/*]
+[*][b]Pets[/b]: choose for each cage if your pets can put rats in it.[/*]
 [*][b]Rats outside cages[/b]: every live rat in your bag and home storage, with its days left and where it is, the ones closest to dying first.[/*]
 [*][b]Fill all cages[/b]: one press moves the rats with the fewest days left into the cages with room. Click a cage first to fill that one before the others.[/*]
 [*][b]One rat at a time[/b]: put any rat in a cage, or take one out to your bag.[/*]
@@ -18,7 +20,7 @@ Every living rat in one window, with how many days each one has left. See every 
 [/list]
 The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but leaves it where it is.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 None known.
@@ -28,9 +30,9 @@ None known.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the window.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, and its UI size setting sizes the window.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
 [/list]
 
@@ -65,6 +67,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [size=5]主要功能[/size]
 [list]
 [*][b]所有老鼠一览[/b]：家中每个老鼠笼里的老鼠、它们还剩几天（以及总寿命）和空位。剩不到一天的老鼠会标成红色。[/*]
+[*][b]每个笼子的发电和食物[/b]：是否在发电、没发电的原因、发电量、食物还够吃几天、老鼠正在吃什么，以及猫和特殊饲料带来的加成。窗口顶部显示老鼠的总发电量，有笼子缺食物时会提醒你。[/*]
+[*][b]宠物[/b]：可以为每个笼子设置宠物能不能放入老鼠。[/*]
 [*][b]笼外的老鼠[/b]：背包和家中储物里所有活着的老鼠，显示还剩几天和所在位置，最快死去的排在最前。[/*]
 [*][b]装满所有笼子[/b]：按一下，就把剩余天数最少的老鼠放进有空位的笼子。先点一个笼子，会先装满它。[/*]
 [*][b]逐只放入[/b]：把任意一只老鼠放进笼子，或把一只取出放回背包。[/*]
@@ -74,7 +78,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 [/list]
 游戏不允许把吃剩的老鼠放进笼子，所以 Rat Hub 会列出它，但不会移动它。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 暂无。
@@ -83,9 +87,9 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.39.0 或更新版本。没有它本模组不会加载。打字时它让 Rat Hub 的按键不起作用。窗口关闭时，它把 Rat Hub 的消息显示为弹出通知。它让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，它的界面大小设置还能调整窗口的大小。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.51.0 或更新版本。没有它本模组不会加载。打字时它让 Rat Hub 的按键不起作用。窗口关闭时，它把 Rat Hub 的消息显示为弹出通知。它让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，它的界面大小设置还能调整窗口的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
 [/list]
 

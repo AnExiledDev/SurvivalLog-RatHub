@@ -136,6 +136,9 @@ internal sealed class RatSession
             case PageCommand.Take take:
                 Report(_game.Take(take.CageId, take.Slot));
                 break;
+            case PageCommand.Pets pets:
+                Report(_game.LetPets(pets.CageId, pets.IsAllowed));
+                break;
             case PageCommand.Ready:
                 _log("page script ready");
                 _page.ForgetWords();

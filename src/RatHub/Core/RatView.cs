@@ -63,10 +63,52 @@ public static class RatView
             }
 
             json.WriteEndArray();
+            WriteIcon(json, cage.Icon);
+
+            if (cage.Work != null) WriteWork(json, cage.Work);
+
             json.WriteEndObject();
         }
 
         json.WriteEndArray();
+    }
+
+    /// <summary>
+    /// Everything is rounded to what the window shows, so a refresh where only a hidden decimal moved sends nothing.
+    /// </summary>
+    private static void WriteWork(Utf8JsonWriter json, CageWork work)
+    {
+        json.WriteNumber("stop", (int)work.Stop);
+        json.WriteNumber("power", Days(work.Power));
+        json.WriteNumber("each", Days(work.PerRat));
+        json.WriteNumber("food", Math.Round(Math.Max(0f, work.Food)));
+        json.WriteNumber("foodDays", Days(work.FoodDays));
+
+        if (work.Eating != null)
+        {
+            json.WriteStartObject("eating");
+            json.WriteString("name", work.Eating.Name);
+            WriteIcon(json, work.Eating.Icon);
+            json.WriteNumber("left", Math.Round(Math.Clamp(work.Eating.Left, 0f, 1f) * 20) / 20);
+            json.WriteEndObject();
+        }
+
+        json.WriteNumber("cat", work.CatPercent);
+        json.WriteBoolean("catHere", work.IsCatWatching);
+        json.WriteStartArray("feeds");
+
+        foreach (var feed in work.Feeds)
+        {
+            json.WriteStartObject();
+            json.WriteNumber("kind", (int)feed.Kind);
+            json.WriteNumber("percent", feed.Percent);
+            json.WriteNumber("hours", Math.Ceiling(feed.Hours));
+            json.WriteEndObject();
+        }
+
+        json.WriteEndArray();
+        json.WriteBoolean("hasPet", work.HasPet);
+        json.WriteBoolean("pets", work.CanPetsPut);
     }
 
     private static void WriteLoose(Utf8JsonWriter json, RatScene.Home home)

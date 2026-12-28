@@ -55,4 +55,37 @@ public class RatViewTests
         Assert.Equal(0d, RatView.Days(-3f));
         Assert.Equal(1.5d, RatView.Days(1.45f + 0.001f));
     }
+
+    [Fact]
+    public void A_cage_carries_its_power_food_and_bonuses()
+    {
+        var cage = View(new RatScene.Home(new[] { Cage(10, 4, InCage(0)) with { Icon = "wheel.png", Work = Work(CageStop.BatteryFull) } }, Array.Empty<LooseRat>())).GetProperty("cages")[0];
+
+        Assert.Equal("wheel.png", cage.GetProperty("icon").GetString());
+        Assert.Equal(4, cage.GetProperty("stop").GetInt32());
+        Assert.Equal(24.6, cage.GetProperty("power").GetDouble());
+        Assert.Equal(3, cage.GetProperty("foodDays").GetDouble());
+        Assert.Equal("Oat", cage.GetProperty("eating").GetProperty("name").GetString());
+        Assert.Equal(2, cage.GetProperty("feeds")[0].GetProperty("kind").GetInt32());
+        Assert.True(cage.GetProperty("pets").GetBoolean());
+    }
+
+    /// <summary>The window asks once a second, so food going down by less than it shows must not send the cages again.</summary>
+    [Fact]
+    public void Food_changes_too_small_to_show_send_nothing_new()
+    {
+        string Sent(float food) => RatView.For(new RatScene.Home(new[] { Cage(10, 4, InCage(0)) with { Work = Work(food: food) } }, Array.Empty<LooseRat>()), 0);
+
+        Assert.Equal(Sent(40.1f), Sent(40.3f));
+        Assert.NotEqual(Sent(40.1f), Sent(39.1f));
+    }
+
+    [Fact]
+    public void A_cage_whose_power_could_not_be_read_still_lists_its_rats()
+    {
+        var cage = View(new RatScene.Home(new[] { Cage(10, 4, InCage(0)) }, Array.Empty<LooseRat>())).GetProperty("cages")[0];
+
+        Assert.False(cage.TryGetProperty("stop", out _));
+        Assert.Equal(1, cage.GetProperty("rats").GetArrayLength());
+    }
 }

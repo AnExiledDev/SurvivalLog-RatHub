@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- The window has a new look, the same as Cooking Hub and Crafting Hub. Loose rats are on the left and your cages are on the right.
+- Each cage now shows if it is generating power and why not, how much power it makes, how many days its food will last, what the rats are eating, and any bonus from your cat or special feed.
+- You can now choose for each cage if pets can put rats in it.
+- The top of the window shows your total rat power, how many rats are caged, and a warning when a cage has no food or a rat has under a day left.
+- Click a rat in a cage to take it out.
+- Needs Exiled's Toolkit 0.51.0 or newer.
+
 ## 0.1.7
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

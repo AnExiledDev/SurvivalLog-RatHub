@@ -89,7 +89,8 @@ public class TextsTests
         var sent = Texts.Page.Select(word => word.Key).Concat(Texts.PageCounts.Select(count => count.Name)).ToHashSet();
 
         Assert.Empty(asked.Except(sent));
-        Assert.Empty(sent.Except(asked));
+        // Some keys sit in a list or a choice instead of right after say(.
+        Assert.Empty(sent.Where(key => !PageScriptText().Contains($"'{key}'")));
     }
 
     [Fact]

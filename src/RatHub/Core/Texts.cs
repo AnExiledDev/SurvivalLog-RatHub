@@ -25,6 +25,8 @@ public static class Texts
     public static readonly Phrase RatGone = new("That rat is not there anymore.", "这只老鼠已经不在了。");
     public static readonly Phrase CantCage = new("{0} can't go in a cage.", "{0}不能放进笼子。");
     public static readonly Phrase Refused = new("The game would not put {0} in {1}.", "游戏没有把{0}放进{1}。");
+    public static readonly Phrase PetsOn = new("Pets can put rats in {0} now.", "宠物现在可以把老鼠放进{0}。");
+    public static readonly Phrase PetsOff = new("Pets won't put rats in {0} anymore.", "宠物不会再把老鼠放进{0}。");
     public static readonly Phrase NothingToFill = new("No loose rats can go in a cage.", "没有能放进笼子的老鼠。");
     public static readonly Phrase NoCages = new("No rat cages at home. Build one first.", "家中没有老鼠笼。请先建造一个。");
     public static readonly Phrase AllFull = new("Every cage is full.", "所有笼子都满了。");
@@ -52,9 +54,25 @@ public static class Texts
         ("filling", new("Filling cages, {0} to go", "正在装笼，还剩 {0} 只")),
         ("take", new("Take out", "取出")),
         ("put", new("Put in cage", "放进笼子")),
-        ("empty", new("Empty", "空位")),
         ("goesTo", new("Rats go into: {0}", "老鼠会放进：{0}")),
         ("pickCage", new("Click a cage to put rats in it.", "点一个笼子，把老鼠放进去。")),
+        ("takeHint", new("Click a rat to take it out.", "点一只老鼠把它取出来。")),
+        ("run", new("Generating", "发电中")),
+        ("noRats", new("No rats", "无老鼠")),
+        ("noFood", new("No food", "缺食物")),
+        ("mains", new("Mains power is on", "市电正常")),
+        ("battery", new("Battery full", "蓄电已满")),
+        ("power", new("{0} power / 10 min", "{0} 电力 / 10 分钟")),
+        ("could", new("{0} power / 10 min when running", "运行时 {0} 电力 / 10 分钟")),
+        ("each", new("{0} per rat", "每鼠 {0}")),
+        ("satiety", new("{0} satiety left", "剩余饱腹度 {0}")),
+        ("eating", new("Eating: {0}", "正在吃：{0}")),
+        ("catHome", new("Cat at home: power +{0}%", "猫在家：发电 +{0}%")),
+        ("catHere", new("Cat watching: power +{0}%", "猫在监工：发电 +{0}%")),
+        ("feed0", new("Power +{0}%", "发电 +{0}%")),
+        ("feed1", new("Food use -{0}%", "耗粮 -{0}%")),
+        ("feed2", new("Lifespan +{0}%", "寿命 +{0}%")),
+        ("pets", new("Pets can put rats here", "宠物可以放入老鼠")),
         ("cantCage", new("Can't go in a cage", "不能放进笼子")),
         ("noCages", NoCages),
         ("noLoose", new("No live rats in your bag or storage.", "背包和储物里没有活着的老鼠。")),
@@ -71,6 +89,13 @@ public static class Texts
     public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
     {
         ("count", new(new("{1} of {0} rat", "{1} / {0} 只"), new("{1} of {0} rats", "{1} / {0} 只"))),
+        ("free", new(new("{0} empty spot", "{0} 个空位"), new("{0} empty spots", "{0} 个空位"))),
+        ("caged", new(new("{0} caged rat", "笼中 {0} 只"), new("{0} caged rats", "笼中 {0} 只"))),
+        ("hungry", new(new("{0} cage has no food", "{0} 个笼子缺食物"), new("{0} cages have no food", "{0} 个笼子缺食物"))),
+        ("dying", new(new("{0} rat has under a day left", "{0} 只老鼠寿命不足一天"), new("{0} rats have under a day left", "{0} 只老鼠寿命不足一天"))),
+        ("foodDays", new(new("Food for {0} day", "食物够吃 {0} 天"), new("Food for {0} days", "食物够吃 {0} 天"))),
+        ("hours", new(new("{0} hour left", "还剩 {0} 小时"), new("{0} hours left", "还剩 {0} 小时"))),
+        ("days", new(new("{0} day left", "还剩 {0} 天"), new("{0} days left", "还剩 {0} 天"))),
         ("daysOf", new(new("{1} of {0} day left", "还剩 {1} / {0} 天"), new("{1} of {0} days left", "还剩 {1} / {0} 天"))),
         ("daysIn", new(new("{0} day left, in {1}", "还剩 {0} 天，在{1}"), new("{0} days left, in {1}", "还剩 {0} 天，在{1}"))),
     };

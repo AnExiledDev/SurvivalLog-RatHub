@@ -144,6 +144,16 @@
       "zh": "Rat Hub 卸载：所有笼子都已恢复原本大小。请保存并退出游戏，然后移除本模组。",
       "text": "Rat Hubのアンインストール：すべてのケージが通常の大きさに戻りました。セーブして終了してから、MODを削除してください。"
     },
+    "RatHub.Texts.PetsOn": {
+      "en": "Pets can put rats in {0} now.",
+      "zh": "宠物现在可以把老鼠放进{0}。",
+      "text": "ペットが{0}にネズミを入れられるようになりました。"
+    },
+    "RatHub.Texts.PetsOff": {
+      "en": "Pets won't put rats in {0} anymore.",
+      "zh": "宠物不会再把老鼠放进{0}。",
+      "text": "ペットは{0}にネズミを入れなくなりました。"
+    },
     "RatHub.Texts.Page.subtitle": {
       "en": "Every living rat at home and how long it has left",
       "zh": "家中所有活着的老鼠和剩余寿命",
@@ -184,11 +194,6 @@
       "zh": "放进笼子",
       "text": "ケージに入れる"
     },
-    "RatHub.Texts.Page.empty": {
-      "en": "Empty",
-      "zh": "空位",
-      "text": "空"
-    },
     "RatHub.Texts.Page.goesTo": {
       "en": "Rats go into: {0}",
       "zh": "老鼠会放进：{0}",
@@ -218,6 +223,91 @@
       "en": "{0} or Esc closes the window",
       "zh": "按 {0} 或 Esc 关闭窗口",
       "text": "{0}かEscでウィンドウを閉じる"
+    },
+    "RatHub.Texts.Page.takeHint": {
+      "en": "Click a rat to take it out.",
+      "zh": "点一只老鼠把它取出来。",
+      "text": "ネズミをクリックすると取り出します。"
+    },
+    "RatHub.Texts.Page.run": {
+      "en": "Generating",
+      "zh": "发电中",
+      "text": "発電中"
+    },
+    "RatHub.Texts.Page.noRats": {
+      "en": "No rats",
+      "zh": "无老鼠",
+      "text": "ネズミなし"
+    },
+    "RatHub.Texts.Page.noFood": {
+      "en": "No food",
+      "zh": "缺食物",
+      "text": "エサなし"
+    },
+    "RatHub.Texts.Page.mains": {
+      "en": "Mains power is on",
+      "zh": "市电正常",
+      "text": "通常の電気が使用可能"
+    },
+    "RatHub.Texts.Page.battery": {
+      "en": "Battery full",
+      "zh": "蓄电已满",
+      "text": "バッテリー満タン"
+    },
+    "RatHub.Texts.Page.power": {
+      "en": "{0} power / 10 min",
+      "zh": "{0} 电力 / 10 分钟",
+      "text": "10分ごとに電力{0}"
+    },
+    "RatHub.Texts.Page.could": {
+      "en": "{0} power / 10 min when running",
+      "zh": "运行时 {0} 电力 / 10 分钟",
+      "text": "稼働時は10分ごとに電力{0}"
+    },
+    "RatHub.Texts.Page.each": {
+      "en": "{0} per rat",
+      "zh": "每鼠 {0}",
+      "text": "1匹あたり{0}"
+    },
+    "RatHub.Texts.Page.satiety": {
+      "en": "{0} satiety left",
+      "zh": "剩余饱腹度 {0}",
+      "text": "残りの満腹度{0}"
+    },
+    "RatHub.Texts.Page.eating": {
+      "en": "Eating: {0}",
+      "zh": "正在吃：{0}",
+      "text": "食事中：{0}"
+    },
+    "RatHub.Texts.Page.catHome": {
+      "en": "Cat at home: power +{0}%",
+      "zh": "猫在家：发电 +{0}%",
+      "text": "猫が在宅：発電+{0}%"
+    },
+    "RatHub.Texts.Page.catHere": {
+      "en": "Cat watching: power +{0}%",
+      "zh": "猫在监工：发电 +{0}%",
+      "text": "猫が見張り中：発電+{0}%"
+    },
+    "RatHub.Texts.Page.feed0": {
+      "en": "Power +{0}%",
+      "zh": "发电 +{0}%",
+      "text": "発電+{0}%"
+    },
+    "RatHub.Texts.Page.feed1": {
+      "en": "Food use -{0}%",
+      "zh": "耗粮 -{0}%",
+      "text": "エサの消費-{0}%"
+    },
+    "RatHub.Texts.Page.feed2": {
+      "en": "Lifespan +{0}%",
+      "zh": "寿命 +{0}%",
+      "text": "寿命+{0}%"
+    },
+    "RatHub.Texts.Page.pets": {
+      "en": "Pets can put rats here",
+      "zh": "宠物可以放入老鼠",
+      "text": "ペットがネズミを入れてよい"
     },
     "RatHub.Texts.PageCounts.count.One": {
       "en": "{1} of {0} rat",
@@ -256,6 +346,97 @@
       "text": "残り{0}日、場所：{1}",
       "counts": {
         "other": "残り{0}日、場所：{1}"
+      }
+    },
+    "RatHub.Texts.PageCounts.free.One": {
+      "en": "{0} empty spot",
+      "zh": "{0} 个空位",
+      "text": "空き{0}匹分"
+    },
+    "RatHub.Texts.PageCounts.free.Many": {
+      "en": "{0} empty spots",
+      "zh": "{0} 个空位",
+      "text": "空き{0}匹分",
+      "counts": {
+        "other": "空き{0}匹分"
+      }
+    },
+    "RatHub.Texts.PageCounts.caged.One": {
+      "en": "{0} caged rat",
+      "zh": "笼中 {0} 只",
+      "text": "ケージに{0}匹"
+    },
+    "RatHub.Texts.PageCounts.caged.Many": {
+      "en": "{0} caged rats",
+      "zh": "笼中 {0} 只",
+      "text": "ケージに{0}匹",
+      "counts": {
+        "other": "ケージに{0}匹"
+      }
+    },
+    "RatHub.Texts.PageCounts.hungry.One": {
+      "en": "{0} cage has no food",
+      "zh": "{0} 个笼子缺食物",
+      "text": "エサのないケージ{0}個"
+    },
+    "RatHub.Texts.PageCounts.hungry.Many": {
+      "en": "{0} cages have no food",
+      "zh": "{0} 个笼子缺食物",
+      "text": "エサのないケージ{0}個",
+      "counts": {
+        "other": "エサのないケージ{0}個"
+      }
+    },
+    "RatHub.Texts.PageCounts.dying.One": {
+      "en": "{0} rat has under a day left",
+      "zh": "{0} 只老鼠寿命不足一天",
+      "text": "残り1日未満のネズミ{0}匹"
+    },
+    "RatHub.Texts.PageCounts.dying.Many": {
+      "en": "{0} rats have under a day left",
+      "zh": "{0} 只老鼠寿命不足一天",
+      "text": "残り1日未満のネズミ{0}匹",
+      "counts": {
+        "other": "残り1日未満のネズミ{0}匹"
+      }
+    },
+    "RatHub.Texts.PageCounts.foodDays.One": {
+      "en": "Food for {0} day",
+      "zh": "食物够吃 {0} 天",
+      "text": "エサ{0}日分"
+    },
+    "RatHub.Texts.PageCounts.foodDays.Many": {
+      "en": "Food for {0} days",
+      "zh": "食物够吃 {0} 天",
+      "text": "エサ{0}日分",
+      "counts": {
+        "other": "エサ{0}日分"
+      }
+    },
+    "RatHub.Texts.PageCounts.hours.One": {
+      "en": "{0} hour left",
+      "zh": "还剩 {0} 小时",
+      "text": "残り{0}時間"
+    },
+    "RatHub.Texts.PageCounts.hours.Many": {
+      "en": "{0} hours left",
+      "zh": "还剩 {0} 小时",
+      "text": "残り{0}時間",
+      "counts": {
+        "other": "残り{0}時間"
+      }
+    },
+    "RatHub.Texts.PageCounts.days.One": {
+      "en": "{0} day left",
+      "zh": "还剩 {0} 天",
+      "text": "残り{0}日"
+    },
+    "RatHub.Texts.PageCounts.days.Many": {
+      "en": "{0} days left",
+      "zh": "还剩 {0} 天",
+      "text": "残り{0}日",
+      "counts": {
+        "other": "残り{0}日"
       }
     },
     "RatHub.about.Name": {

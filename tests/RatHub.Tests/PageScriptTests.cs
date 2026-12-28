@@ -196,4 +196,82 @@ public class PageScriptTests
 
         Assert.Equal(new PageCommand[] { new PageCommand.Close(), new PageCommand.Fill(20) }, page.Sent);
     }
+
+    private static RatScene.Home Working(CageWork work, params CagedRat[] rats) => new(new[] { Cage(10, 4, rats) with { Work = work } }, Array.Empty<LooseRat>());
+
+    [Fact]
+    public void A_running_cage_shows_its_power_food_and_bonuses()
+    {
+        var text = Opened(Working(Work(), InCage(0))).Text("panel().textContent");
+
+        Assert.Contains("Generating", text);
+        Assert.Contains("24.6 power / 10 min", text);
+        Assert.Contains("6.2 per rat", text);
+        Assert.Contains("Food for 3 days", text);
+        Assert.Contains("40 satiety left", text);
+        Assert.Contains("Eating: Oat (65%)", text);
+        Assert.Contains("Cat at home: power +20%", text);
+        Assert.Contains("Lifespan +50%", text);
+        Assert.Contains("2 days left", text);
+        Assert.Contains("3 empty spots", text);
+    }
+
+    [Fact]
+    public void A_cage_waiting_for_a_blackout_says_what_it_would_make()
+    {
+        var text = Opened(Working(Work(CageStop.MainsOn), InCage(0))).Text("panel().textContent");
+
+        Assert.Contains("Mains power is on", text);
+        Assert.Contains("24.6 power / 10 min when running", text);
+        Assert.Contains("0 power / 10 min", text);
+    }
+
+    [Fact]
+    public void A_cage_out_of_food_and_a_dying_rat_are_counted_at_the_top()
+    {
+        var text = Opened(Working(Work(CageStop.NoFood, food: 0f, foodDays: 0f), InCage(0, 0.5f))).Text("document.querySelector('.ex-figs').textContent");
+
+        Assert.Contains("1 cage has no food", text);
+        Assert.Contains("1 rat has under a day left", text);
+    }
+
+    [Theory]
+    [InlineData(true, "10|0")]
+    [InlineData(false, "10|1")]
+    public void The_pet_switch_asks_for_the_other_way(bool canPetsPut, string args)
+    {
+        var page = Opened(Working(Work(canPetsPut: canPetsPut), InCage(0)));
+
+        page.Click($"panelButton('pets','{args}')");
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Pets(10, !canPetsPut) }, page.Sent);
+    }
+
+    /// <summary>A refresh must not rebuild what is on screen: that is slow in the game and drops the scroll position.</summary>
+    [Fact]
+    public void A_refresh_keeps_the_cards_and_rows_it_already_drew()
+    {
+        var page = Opened();
+
+        page.Run("var card = panelButton('pick','20'); var tile = panelButton('take','20|0'); var row = panelButton('put','3|20').parentElement;");
+        page.SetData(RatView.For(new RatScene.Home(
+            new[] { Cage(5, 2), Cage(20, 2, InCage(0, 0.4f)) },
+            new[] { Loose(3, 5.9f, place: "Wardrobe") }), 0));
+
+        Assert.True(page.Is("card === panelButton('pick','20') && tile === panelButton('take','20|0') && row === panelButton('put','3|5').parentElement"));
+        Assert.Contains("0.4 of 10 days left", page.Text("tile.textContent"));
+        Assert.Contains("5.9 days left, in Wardrobe", page.Text("row.textContent"));
+        Assert.True(page.Is("panelButton('pick','10') === undefined"));
+    }
+
+    [Fact]
+    public void Coming_home_brings_the_cages_back()
+    {
+        var page = Opened(new RatScene.NotReady("you are away from home"));
+
+        page.SetData(RatView.For(Home(), 0));
+
+        Assert.Equal("2|20,3|20", Args(page, "put"));
+        Assert.DoesNotContain("you are away from home", page.Text("panel().textContent"));
+    }
 }

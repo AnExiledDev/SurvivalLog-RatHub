@@ -31,6 +31,9 @@ public abstract record PageCommand
     /// <summary>Take the rat in one slot of a cage back out to the bag.</summary>
     public sealed record Take(long CageId, int Slot) : PageCommand;
 
+    /// <summary>Let pets put rats in a cage, or stop them.</summary>
+    public sealed record Pets(long CageId, bool IsAllowed) : PageCommand;
+
     /// <summary>The page script just installed itself.</summary>
     public sealed record Ready : PageCommand;
 
@@ -63,6 +66,7 @@ public abstract record PageCommand
             ("fill", 2) when TryId(parts[1], out var first) => new Fill(first),
             ("put", 3) when TryId(parts[1], out var item) && TryId(parts[2], out var cage) => new Put(item, cage),
             ("take", 3) when TryId(parts[1], out var cage) && TrySlot(parts[2], out var slot) => new Take(cage, slot),
+            ("pets", 3) when TryId(parts[1], out var cage) && parts[2] is "0" or "1" => new Pets(cage, parts[2] == "1"),
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
             ("resend", 1) => new Resend(),
