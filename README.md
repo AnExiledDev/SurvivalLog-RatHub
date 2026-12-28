@@ -22,7 +22,7 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 ## Requirements
 
-- Survival Log 1.2.25264. A game update can break it until the mod is updated.
+- Survival Log 1.3.25706. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.51.0 or newer. Rat Hub does not load without it. It stops Rat Hub's key from firing while you type, shows Rat Hub's messages as toasts while the window is closed, applies settings changed on the Mod Manager's Mods screen without a restart, lays out the tool buttons on the left of the screen in columns when there are more than four, and its UI size setting sizes the window.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.

@@ -8,6 +8,7 @@
 - The top of the window shows your total rat power, how many rats are caged, and a warning when a cage has no food or a rat has under a day left.
 - Click a rat in a cage to take it out.
 - Needs Exiled's Toolkit 0.51.0 or newer.
+- Made for Survival Log 1.3.25706.
 
 ## 0.1.7
 
