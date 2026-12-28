@@ -119,7 +119,7 @@ internal sealed class GameRats
 
             cage.Furniture.OnRatCageSetPetPut(isAllowed);
 
-            var name = FurnitureName(config, cage.Furniture.AgentConfigId) ?? "";
+            var name = NameOf(config, agents, cageId);
 
             return new Outcome(true, (isAllowed ? Texts.PetsOn : Texts.PetsOff).Say(isChinese, name));
         }
@@ -156,11 +156,7 @@ internal sealed class GameRats
 
         var lifespan = CageHooks.Lifespan;
         var found = CageFurniture(agents);
-        var names = new List<string>(found.Count);
-
-        foreach (var (furniture, _) in found) names.Add(FurnitureName(config, furniture.AgentConfigId) ?? $"Cage {furniture.InstanceId}");
-
-        var numbered = CageNames.Numbered(names);
+        var numbered = NumberedNames(config, found);
         var cages = new List<Cage>(found.Count);
 
         for (var i = 0; i < found.Count; i++) cages.Add(ReadCage(world, config, found[i].Furniture, found[i].Component, numbered[i], lifespan));
@@ -204,7 +200,7 @@ internal sealed class GameRats
 
             if (panel == null) return null;
 
-            var power = world._PowerManager?.GetRatCageOutput(furniture, component) ?? panel.GenTotal;
+            var power = world._PowerManager.GetRatCageOutput(furniture, component);
             var stop = panel.IsRunning ? CageStop.Running : (CageStop)panel.StopReason;
             var feeds = new List<FeedBonus>(3);
 
@@ -272,7 +268,7 @@ internal sealed class GameRats
         if (!IsHome(agents)) return new Outcome(false, Texts.NotReady.Say(isChinese, Texts.Away.Pick(isChinese)));
         if (CageOf(agents, move.CageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
 
-        var cageName = FurnitureName(config, cage.Furniture.AgentConfigId) ?? "";
+        var cageName = NameOf(config, agents, move.CageId);
         var item = world._ItemManager?.GetItemData(move.ItemId);
 
         if (item == null || item.ItemCount <= 0 || !IsLiveRat(item.ItemConfigId)) return new Outcome(false, Texts.RatGone.Pick(isChinese));
@@ -334,6 +330,24 @@ internal sealed class GameRats
         }
 
         return found;
+    }
+
+    private static IReadOnlyList<string> NumberedNames(ConfigManager config, List<(Furniture Furniture, RatCageComponent Component)> cages)
+    {
+        var names = new List<string>(cages.Count);
+
+        foreach (var (furniture, _) in cages) names.Add(FurnitureName(config, furniture.AgentConfigId) ?? $"Cage {furniture.InstanceId}");
+
+        return CageNames.Numbered(names);
+    }
+
+    /// <summary>The cage's name with its number, as the window lists it.</summary>
+    private static string NameOf(ConfigManager config, AgentManager agents, long cageId)
+    {
+        var cages = CageFurniture(agents);
+        var index = cages.FindIndex(cage => cage.Furniture.InstanceId == cageId);
+
+        return index < 0 ? "" : NumberedNames(config, cages)[index];
     }
 
     private static (Furniture Furniture, RatCageComponent Component)? CageOf(AgentManager agents, long cageId)
