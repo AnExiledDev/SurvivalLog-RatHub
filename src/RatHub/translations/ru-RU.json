@@ -209,9 +209,9 @@
       "text": "Крысы попадут в: {0}"
     },
     "RatHub.Texts.Page.pickCage": {
-      "en": "Click a cage to put rats in it.",
-      "zh": "点一个笼子，把老鼠放进去。",
-      "text": "Нажмите на клетку, чтобы сажать крыс в неё."
+      "en": "Click a cage to put rats in it. Click a rat to take it out.",
+      "zh": "点一个笼子，把老鼠放进去。点一只老鼠把它取出来。",
+      "text": "Нажмите на клетку, чтобы сажать крыс в неё. Нажмите на крысу, чтобы забрать её."
     },
     "RatHub.Texts.Page.cantCage": {
       "en": "Can't go in a cage",
@@ -232,11 +232,6 @@
       "en": "{0} or Esc closes the window",
       "zh": "按 {0} 或 Esc 关闭窗口",
       "text": "{0} или Esc закрывает окно"
-    },
-    "RatHub.Texts.Page.takeHint": {
-      "en": "Click a rat to take it out.",
-      "zh": "点一只老鼠把它取出来。",
-      "text": "Нажмите на крысу, чтобы забрать её."
     },
     "RatHub.Texts.Page.run": {
       "en": "Generating",

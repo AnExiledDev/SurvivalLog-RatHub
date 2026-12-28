@@ -339,7 +339,7 @@
     var cages = state.data.cages || [];
 
     look().text(ui.cagesHead, say('cages'));
-    look().text(ui.hint, cages.length ? say('pickCage') + ' ' + say('takeHint') : '');
+    look().text(ui.hint, cages.length ? say('pickCage') : '');
     look().show(ui.noCages, !cages.length);
     look().text(ui.noCages, say('noCages'));
     look().show(ui.cages, cages.length > 0);

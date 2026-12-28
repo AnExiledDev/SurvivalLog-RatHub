@@ -200,9 +200,9 @@
       "text": "쥐를 넣을 곳: {0}"
     },
     "RatHub.Texts.Page.pickCage": {
-      "en": "Click a cage to put rats in it.",
-      "zh": "点一个笼子，把老鼠放进去。",
-      "text": "쥐장을 클릭하면 그곳에 쥐를 넣습니다."
+      "en": "Click a cage to put rats in it. Click a rat to take it out.",
+      "zh": "点一个笼子，把老鼠放进去。点一只老鼠把它取出来。",
+      "text": "쥐장을 클릭하면 그곳에 쥐를 넣습니다. 쥐를 클릭하면 꺼냅니다."
     },
     "RatHub.Texts.Page.cantCage": {
       "en": "Can't go in a cage",
@@ -223,11 +223,6 @@
       "en": "{0} or Esc closes the window",
       "zh": "按 {0} 或 Esc 关闭窗口",
       "text": "{0} 또는 Esc 키로 창 닫기"
-    },
-    "RatHub.Texts.Page.takeHint": {
-      "en": "Click a rat to take it out.",
-      "zh": "点一只老鼠把它取出来。",
-      "text": "쥐를 클릭하면 꺼냅니다."
     },
     "RatHub.Texts.Page.run": {
       "en": "Generating",
