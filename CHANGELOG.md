@@ -12,5 +12,5 @@
 - Settings for the power each caged rat makes, how many rats each cage holds, how much food caged rats eat and how long rats live in a cage. They all start at the game's normal values.
 - If you made cages bigger, turn on `UninstallPrep` before you remove the mod. The steps are in the README.
 - In English, Chinese, Korean, Japanese, Russian, French and Spanish. The last five are machine translations.
-- Needs Exiled's Toolkit 0.51.0 or newer.
+- Needs Exiled's Toolkit 0.51.0 or newer, or 0.53.1 for Spanish.
 - Made for Survival Log 1.3.26018.

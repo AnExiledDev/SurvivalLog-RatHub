@@ -22,7 +22,7 @@ The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but
 
 Rat Hub only works while you are home. Anywhere else, the window just tells you that you are away.
 
-Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. Spanish needs Exiled's Toolkit 0.53.1 or newer.
 
 [size=5]Known issues[/size]
 None known.
@@ -82,7 +82,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-RatHub]gi
 
 Rat Hub 只能在家中使用。离开家时，窗口只会提示你不在家中。
 
-支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。西班牙文需要 Exiled's Toolkit 0.53.1 或更高版本。
 
 [size=5]已知问题[/size]
 暂无。

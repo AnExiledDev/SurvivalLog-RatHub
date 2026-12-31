@@ -20,7 +20,7 @@ The game doesn't let a partially eaten rat go in a cage, so Rat Hub lists it but
 
 Rat Hub only works while you are home. Anywhere else, the window just tells you that you are away.
 
-Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. Spanish needs Exiled's Toolkit 0.53.1 or newer.
 
 ## Requirements
 

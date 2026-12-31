@@ -270,7 +270,7 @@
       return;
     }
 
-    if ((action === 'take' || action === 'put') && isSecondClick(e)) return;
+    if (isBusy || ((action === 'take' || action === 'put') && isSecondClick(e))) return;
 
     sendAction(args ? action + '|' + args : action);
   }

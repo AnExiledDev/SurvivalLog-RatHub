@@ -32,6 +32,12 @@ public class RatPickTests
     }
 
     [Fact]
+    public void A_rat_with_a_little_longer_to_live_is_not_taken_for_one_that_died()
+    {
+        Assert.Null(RatPick.Find(new[] { InCage(0, 0.2f) }, new PageCommand.Take(20, 0, 1, 0.1)));
+    }
+
+    [Fact]
     public void A_rat_of_another_kind_with_the_same_days_is_left_alone()
     {
         Assert.Null(RatPick.Find(new[] { InCage(0, 4f) }, new PageCommand.Take(20, 0, 2, 4)));

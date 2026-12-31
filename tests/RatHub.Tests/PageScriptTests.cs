@@ -110,6 +110,19 @@ public class PageScriptTests
     }
 
     [Fact]
+    public void A_click_the_window_was_too_busy_for_does_not_block_the_next_one()
+    {
+        var page = Opened();
+
+        page.ClickAt("panelButton('put','2|20')", 100, 100, atMs: 10_000);
+        page.ClickAt("panelButton('put','3|20')", 100, 160, atMs: 10_100);
+        page.Status("Rat went into Cage 20.");
+        page.ClickAt("panelButton('put','3|20')", 100, 160, atMs: 10_300);
+
+        Assert.Equal(new PageCommand[] { new PageCommand.Put(2, 20), new PageCommand.Put(3, 20) }, page.Sent);
+    }
+
+    [Fact]
     public void A_double_click_puts_in_one_rat_and_a_quick_click_on_another_still_counts()
     {
         var page = Opened();
