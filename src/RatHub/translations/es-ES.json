@@ -63,7 +63,7 @@
     "RatHub.Texts.CageFull": {
       "en": "{0} is full.",
       "zh": "{0}已经满了。",
-      "text": "Jaula llena: {0}."
+      "text": "No queda sitio en {0}."
     },
     "RatHub.Texts.CageGone": {
       "en": "That cage is gone.",
@@ -260,12 +260,12 @@
     "RatHub.Texts.Page.power": {
       "en": "{0} power / 10 min",
       "zh": "{0} 电力 / 10 分钟",
-      "text": "{0} de energía / 10 min"
+      "text": "{0} de electricidad / 10 min"
     },
     "RatHub.Texts.Page.could": {
       "en": "{0} power / 10 min when running",
       "zh": "运行时 {0} 电力 / 10 分钟",
-      "text": "{0} de energía / 10 min en marcha"
+      "text": "{0} de electricidad / 10 min en marcha"
     },
     "RatHub.Texts.Page.each": {
       "en": "{0} per rat",
@@ -285,17 +285,17 @@
     "RatHub.Texts.Page.catHome": {
       "en": "Cat at home: power +{0}%",
       "zh": "猫在家：发电 +{0}%",
-      "text": "Gato en casa: energía +{0} %"
+      "text": "Gato en casa: electricidad +{0} %"
     },
     "RatHub.Texts.Page.catHere": {
       "en": "Cat watching: power +{0}%",
       "zh": "猫在监工：发电 +{0}%",
-      "text": "Gato vigilando: energía +{0} %"
+      "text": "Gato vigilando: electricidad +{0} %"
     },
     "RatHub.Texts.Page.feed0": {
       "en": "Power +{0}%",
       "zh": "发电 +{0}%",
-      "text": "Energía +{0} %"
+      "text": "Electricidad +{0} %"
     },
     "RatHub.Texts.Page.feed1": {
       "en": "Food use -{0}%",
@@ -460,12 +460,12 @@
     "RatHub.about.Description": {
       "en": "See every living rat at home in one window, with how many days each one has left, in its cage or loose in your bag, storage and traps. Put a rat in a cage or take it out with one click, or press the Fill all cages button to fill every cage, the rats closest to dying first. Settings let you change the power each caged rat makes, how many rats each cage size holds, how much food they eat and how long they live in a cage. They all start at the normal game values. Open the window with the rat button on the left of the screen.",
       "zh": "在一个窗口里查看家中所有活着的老鼠，以及每只还剩几天寿命，不管是在老鼠笼里，还是在背包、储物和陷阱里。点一下就能把老鼠放进笼子或取出，或者按「装满所有笼子」一次装满所有笼子，剩余天数最少的先放。设置里可以修改每只笼中老鼠的发电量、每种笼子能装几只、吃多少食物，以及在笼中能活多久。所有设置默认都是游戏原本的数值。点屏幕左侧的老鼠按钮打开窗口。",
-      "text": "Mira todas las ratas vivas de casa en una sola ventana, con los días que le quedan a cada una, en su jaula o sueltas en tu mochila, almacén y trampas. Mete una rata en una jaula o sácala con un clic, o pulsa el botón «Llenar las jaulas» para llenarlas todas, empezando por las ratas a las que les queda menos vida. Los ajustes permiten cambiar la energía que produce cada rata enjaulada, cuántas ratas caben en cada tamaño de jaula, cuánta comida comen y cuánto viven en la jaula. Todos empiezan con los valores normales del juego. Abre la ventana con el botón de la rata a la izquierda de la pantalla."
+      "text": "Mira todas las ratas vivas de casa en una sola ventana, con los días que le quedan a cada una, en su jaula o sueltas en tu mochila, almacén y trampas. Mete una rata en una jaula o sácala con un clic, o pulsa el botón «Llenar las jaulas» para llenarlas todas, empezando por las ratas a las que les queda menos vida. Los ajustes permiten cambiar la electricidad que produce cada rata enjaulada, cuántas ratas caben en cada tamaño de jaula, cuánta comida comen y cuánto viven en la jaula. Todos empiezan con los valores normales del juego. Abre la ventana con el botón de la rata a la izquierda de la pantalla."
     },
     "RatHub.config.Cages.PowerPerRat": {
       "en": "Power each rat in a rat cage makes. 6 is the normal game value.",
       "zh": "老鼠笼里每只老鼠的发电量。6 是游戏原本的数值。",
-      "text": "Energía que produce cada rata en una jaula. 6 es el valor normal del juego."
+      "text": "Electricidad que produce cada rata en una jaula. 6 es el valor normal del juego."
     },
     "RatHub.config.Cages.SmallCageRats": {
       "en": "How many rats the Small Rat Cage holds. 2 is the normal game value. Making it smaller never takes out rats already inside.",
@@ -515,7 +515,7 @@
     "RatHub.config.Uninstall.UninstallPrep": {
       "en": "Turn this on before you remove Rat Hub, then load your save and go home. Every cage goes back to its normal size, and the rats that no longer fit go to your bag. Make room in your bag if a toast says some are waiting. Then save the game, quit, and remove RatHub.dll. Power, food and lifespan need nothing.",
       "zh": "移除 Rat Hub 之前请先打开此项，然后读取存档并回家。所有老鼠笼都会恢复原本的大小，放不下的老鼠会放进背包。如果提示有老鼠在等待，请腾出背包空间。然后存档、退出游戏，再删除 RatHub.dll。发电量、食物和寿命不需要处理。",
-      "text": "Activa esto antes de quitar Rat Hub, luego carga tu partida y ve a casa. Todas las jaulas vuelven a su tamaño normal y las ratas que ya no caben van a tu mochila. Haz sitio en la mochila si un aviso dice que hay ratas esperando. Después guarda la partida, sal del juego y borra RatHub.dll. No hay que hacer nada con la energía, la comida ni la vida de las ratas."
+      "text": "Activa esto antes de quitar Rat Hub, luego carga tu partida y ve a casa. Todas las jaulas vuelven a su tamaño normal y las ratas que ya no caben van a tu mochila. Haz sitio en la mochila si un aviso dice que hay ratas esperando. Después guarda la partida, sal del juego y borra RatHub.dll. No hay que hacer nada con la electricidad, la comida ni la vida de las ratas."
     }
   }
 }

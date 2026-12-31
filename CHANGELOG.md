@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The Spanish text now says "electricidad" for power. It said "energía", which is the game's word for Stamina.
+
 ## 0.2.1
 
 - First release.

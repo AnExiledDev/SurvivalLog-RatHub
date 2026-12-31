@@ -58,7 +58,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.rathub.cfg`, created the fi
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.2.1 started`, followed by `Rat Hub's key does nothing while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
+Check `BepInEx\LogOutput.log` for `===== Rat Hub 0.2.2 started`, followed by `Rat Hub's key does nothing while you type in the game's text boxes`, `caged rats age at the RatLifespan setting and cages use the power and food settings`, `the game's cage panel shows days left at the RatLifespan setting` and `a loaded cage keeps every rat in it after a size change`. A line starting with `could not hook` means part of the mod does not work on this game version.
 
 ## Known issues
 
