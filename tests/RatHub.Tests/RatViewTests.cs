@@ -36,11 +36,11 @@ public class RatViewTests
     [Fact]
     public void Away_from_home_the_window_shows_why()
     {
-        var view = View(new RatScene.NotReady("you are away from home"));
+        var view = View(new RatScene.NotReady("You are away from home."));
 
         Assert.True(view.GetProperty("game").GetBoolean());
         Assert.False(view.GetProperty("home").GetBoolean());
-        Assert.Equal("you are away from home", view.GetProperty("note").GetString());
+        Assert.Equal("You are away from home.", view.GetProperty("note").GetString());
     }
 
     [Fact]
@@ -78,6 +78,18 @@ public class RatViewTests
 
         Assert.Equal(Sent(40.1f), Sent(40.3f));
         Assert.NotEqual(Sent(40.1f), Sent(39.1f));
+    }
+
+    [Theory]
+    [InlineData(0f, 0)]
+    [InlineData(0.2f, 1)]
+    [InlineData(0.6f, 1)]
+    [InlineData(2.4f, 2)]
+    public void Food_shows_as_none_only_when_it_is_all_gone(float food, int shown)
+    {
+        var cage = View(new RatScene.Home(new[] { Cage(10, 4, InCage(0)) with { Work = Work(food: food) } }, Array.Empty<LooseRat>())).GetProperty("cages")[0];
+
+        Assert.Equal(shown, cage.GetProperty("food").GetInt32());
     }
 
     [Fact]

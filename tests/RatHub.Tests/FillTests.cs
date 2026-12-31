@@ -50,6 +50,14 @@ public class FillTests
     }
 
     [Fact]
+    public void A_rat_in_a_trap_goes_in_too_and_the_move_says_where_it_was()
+    {
+        var moves = FillPlan.Moves(new[] { Cage(10, 2) }, new[] { Loose(1, 5f), Loose(2, 3f) with { IsInTrap = true } });
+
+        Assert.Equal(new[] { new Move(2, 10, IsFromTrap: true), new Move(1, 10) }, moves);
+    }
+
+    [Fact]
     public void A_fill_runs_one_move_at_a_time_and_counts_how_it_went()
     {
         var run = new FillRun();

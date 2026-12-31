@@ -15,20 +15,15 @@
       "zh": "请先载入游戏。",
       "text": "Chargez d'abord une partie."
     },
-    "RatHub.Texts.NotReady": {
-      "en": "Can't move rats right now: {0}.",
-      "zh": "现在无法移动老鼠：{0}。",
-      "text": "Impossible de déplacer les rats pour le moment : {0}."
-    },
     "RatHub.Texts.Away": {
-      "en": "you are away from home",
-      "zh": "你不在家中",
-      "text": "vous n'êtes pas chez vous"
+      "en": "You are away from home. Rat Hub only works while you are home.",
+      "zh": "你不在家中。老鼠笼中心只能在家中使用。",
+      "text": "Vous n'êtes pas chez vous. Rat Hub ne fonctionne que lorsque vous êtes à la maison."
     },
     "RatHub.Texts.ReadFailed": {
-      "en": "the rats could not be read, see BepInEx/LogOutput.log",
-      "zh": "无法读取老鼠，详见 BepInEx/LogOutput.log",
-      "text": "impossible de lire les données des rats, voir BepInEx/LogOutput.log"
+      "en": "Rat Hub could not read your rats, see BepInEx/LogOutput.log.",
+      "zh": "无法读取老鼠，详见 BepInEx/LogOutput.log。",
+      "text": "Rat Hub n'a pas pu lire les données de vos rats. Consultez BepInEx/LogOutput.log."
     },
     "RatHub.Texts.Failed": {
       "en": "Rat Hub failed, see BepInEx/LogOutput.log.",
@@ -44,6 +39,11 @@
       "en": "storage",
       "zh": "储物",
       "text": "le rangement"
+    },
+    "RatHub.Texts.Trap": {
+      "en": "a trap",
+      "zh": "陷阱",
+      "text": "un piège"
     },
     "RatHub.Texts.PutOne": {
       "en": "{0} went into {1}.",
@@ -99,6 +99,11 @@
       "en": "Every cage is full.",
       "zh": "所有笼子都满了。",
       "text": "Toutes les cages sont pleines."
+    },
+    "RatHub.Texts.StillFilling": {
+      "en": "Rat Hub is still filling your cages.",
+      "zh": "还在装笼，请稍等。",
+      "text": "Rat Hub est encore en train de remplir vos cages."
     },
     "RatHub.Texts.Filled.One": {
       "en": "{0} rat went into a cage.",
@@ -208,14 +213,14 @@
       "text": "Cliquez sur une cage pour y mettre des rats. Cliquez sur un rat pour le sortir."
     },
     "RatHub.Texts.Page.cantCage": {
-      "en": "Can't go in a cage",
-      "zh": "不能放进笼子",
-      "text": "Ne peut pas aller en cage"
+      "en": "{0}. Can't go in a cage.",
+      "zh": "{0}。不能放进笼子。",
+      "text": "{0}. Ne peut pas aller en cage."
     },
     "RatHub.Texts.Page.noLoose": {
-      "en": "No live rats in your bag or storage.",
-      "zh": "背包和储物里没有活着的老鼠。",
-      "text": "Aucun rat vivant dans votre sac ou vos rangements."
+      "en": "No live rats in your bag, storage or traps.",
+      "zh": "背包、储物和陷阱里没有活着的老鼠。",
+      "text": "Aucun rat vivant dans votre sac, vos rangements ou vos pièges."
     },
     "RatHub.Texts.Page.escClose": {
       "en": "Esc closes the window",
@@ -273,9 +278,9 @@
       "text": "Satiété restante : {0}"
     },
     "RatHub.Texts.Page.eating": {
-      "en": "Eating: {0}",
-      "zh": "正在吃：{0}",
-      "text": "Mangent : {0}"
+      "en": "Eating: {0} ({1}%)",
+      "zh": "正在吃：{0}（{1}%）",
+      "text": "Mangent : {0} ({1} %)"
     },
     "RatHub.Texts.Page.catHome": {
       "en": "Cat at home: power +{0}%",
@@ -453,9 +458,9 @@
       "text": "Rat Hub"
     },
     "RatHub.about.Description": {
-      "en": "See every living rat at home in one window, with how many days each one has left, in its cage or loose in your bag and storage. Put a rat in a cage or take it out with one click, or press the Fill all cages button to fill every cage, the rats closest to dying first. Settings let you change the power each caged rat makes, how many rats each cage size holds, how much food they eat and how long they live in a cage. They all start at the normal game values. Open the window with the rat button on the left of the screen.",
-      "zh": "在一个窗口里查看家中所有活着的老鼠，以及每只还剩几天寿命，不管是在老鼠笼里，还是在背包和储物里。点一下就能把老鼠放进笼子或取出，或者按「装满所有笼子」一次装满所有笼子，剩余天数最少的先放。设置里可以修改每只笼中老鼠的发电量、每种笼子能装几只、吃多少食物，以及在笼中能活多久。所有设置默认都是游戏原本的数值。点屏幕左侧的老鼠按钮打开窗口。",
-      "text": "Voyez tous les rats vivants de la maison dans une seule fenêtre, avec le nombre de jours qu'il reste à chacun, en cage ou dans votre sac et vos rangements. Mettez un rat en cage ou sortez-le en un clic, ou appuyez sur le bouton « Remplir les cages » pour remplir toutes les cages, en commençant par les rats les plus proches de la mort. Les réglages permettent de changer l'énergie produite par chaque rat en cage, le nombre de rats par taille de cage, la nourriture qu'ils mangent et leur durée de vie en cage. Au départ, tout est aux valeurs normales du jeu. Ouvrez la fenêtre avec le bouton rat à gauche de l'écran."
+      "en": "See every living rat at home in one window, with how many days each one has left, in its cage or loose in your bag, storage and traps. Put a rat in a cage or take it out with one click, or press the Fill all cages button to fill every cage, the rats closest to dying first. Settings let you change the power each caged rat makes, how many rats each cage size holds, how much food they eat and how long they live in a cage. They all start at the normal game values. Open the window with the rat button on the left of the screen.",
+      "zh": "在一个窗口里查看家中所有活着的老鼠，以及每只还剩几天寿命，不管是在老鼠笼里，还是在背包、储物和陷阱里。点一下就能把老鼠放进笼子或取出，或者按「装满所有笼子」一次装满所有笼子，剩余天数最少的先放。设置里可以修改每只笼中老鼠的发电量、每种笼子能装几只、吃多少食物，以及在笼中能活多久。所有设置默认都是游戏原本的数值。点屏幕左侧的老鼠按钮打开窗口。",
+      "text": "Voyez tous les rats vivants de la maison dans une seule fenêtre, avec le nombre de jours qu'il reste à chacun, en cage ou dans votre sac, vos rangements et vos pièges. Mettez un rat en cage ou sortez-le en un clic, ou appuyez sur le bouton « Remplir les cages » pour remplir toutes les cages, en commençant par les rats les plus proches de la mort. Les réglages permettent de changer l'énergie produite par chaque rat en cage, le nombre de rats par taille de cage, la nourriture qu'ils mangent et leur durée de vie en cage. Au départ, tout est aux valeurs normales du jeu. Ouvrez la fenêtre avec le bouton rat à gauche de l'écran."
     },
     "RatHub.config.Cages.PowerPerRat": {
       "en": "Power each rat in a rat cage makes. 6 is the normal game value.",

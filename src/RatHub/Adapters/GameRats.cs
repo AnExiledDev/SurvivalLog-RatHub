@@ -12,8 +12,8 @@ namespace RatHub.Adapters;
 
 /// <summary>
 /// The game's side of the window. Cages are the home furniture with a rat cage part; loose rats are the live rats in
-/// the bag and the home storage the game counts for building costs. A move calls the same handlers the game's
-/// cage panel calls, then checks the cage's rat count to see whether it took. Each call fails soft: an exception is
+/// the bag, the home storage the game counts for building costs and the auto traps. A move takes the steps the game's
+/// cage panel takes, then checks the cage's rat count to see whether it took. Each call fails soft: an exception is
 /// logged once per kind of call and answered as a refusal.
 /// </summary>
 internal sealed class GameRats
@@ -85,13 +85,13 @@ internal sealed class GameRats
         }
     }
 
-    public Outcome Take(long cageId, int slot)
+    public Outcome Take(PageCommand.Take take)
     {
         var isChinese = GameLanguage.IsChinese();
 
         try
         {
-            return TakeRat(cageId, slot, isChinese);
+            return TakeRat(take, isChinese);
         }
         catch (Exception ex)
         {
@@ -114,7 +114,7 @@ internal sealed class GameRats
 
             var (_, config, agents, _) = game.Value;
 
-            if (!IsHome(agents)) return new Outcome(false, Texts.NotReady.Say(isChinese, Texts.Away.Pick(isChinese)));
+            if (!IsHome(agents)) return new Outcome(false, Texts.Away.Pick(isChinese));
             if (CageOf(agents, cageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
 
             cage.Furniture.OnRatCageSetPetPut(isAllowed);
@@ -166,6 +166,15 @@ internal sealed class GameRats
 
     private Cage ReadCage(BattleLogicWorld world, ConfigManager config, Furniture furniture, RatCageComponent component, string name, Multiplier lifespan)
     {
+        return new Cage(furniture.InstanceId, name, component.MaxMouseSlots, ReadCaged(config, component, lifespan))
+        {
+            Icon = FurnitureIcon(config, furniture.AgentConfigId),
+            Work = ReadWork(world, config, furniture, component),
+        };
+    }
+
+    private List<CagedRat> ReadCaged(ConfigManager config, RatCageComponent component, Multiplier lifespan)
+    {
         var rats = new List<CagedRat>();
         var mice = component.GetMice();
         var cageBonus = CageBonus(component);
@@ -182,11 +191,7 @@ internal sealed class GameRats
             rats.Add(new CagedRat(slot, mouse.ConfigId, ItemName(config, item, mouse.ConfigId), ItemIcon(item), Lifespan.CagedDays(mouse.RemainLifeSeconds, lifespan, cageBonus), Lifespan.CagedMaxDays(life, lifespan, cageBonus)));
         }
 
-        return new Cage(furniture.InstanceId, name, component.MaxMouseSlots, rats)
-        {
-            Icon = FurnitureIcon(config, furniture.AgentConfigId),
-            Work = ReadWork(world, config, furniture, component),
-        };
+        return rats;
     }
 
     /// <summary>
@@ -231,13 +236,13 @@ internal sealed class GameRats
 
     /// <summary>
     /// Every live rat the player can reach. Storage the game leaves out of crafting and eating (locked bags, the brew
-    /// barrel and other machine bins) is skipped, the same as Trap Hub skips it for bait.
+    /// barrel and other machine bins) is skipped, the same as Trap Hub skips it for bait. The game does not count what an
+    /// auto trap holds as storage, so those rats are read from the traps.
     /// </summary>
     private List<LooseRat> ReadLoose(BattleLogicWorld world, ConfigManager config, long roleId, bool isChinese)
     {
         var loose = new List<LooseRat>();
         var available = world._ItemManager?.GetAllAvailableItems(roleId);
-        var hourNow = world._GameTimeManager?.GetHour() ?? 0;
         var places = new Dictionary<long, string>();
 
         for (var i = 0; available != null && i < available.Count; i++)
@@ -247,14 +252,48 @@ internal sealed class GameRats
             if (item == null || item.ItemCount <= 0 || !IsLiveRat(item.ItemConfigId)) continue;
             if (item.OwnerId != roleId && ItemManager.IsExcludedFromCostPool(item.OwnerId)) continue;
 
-            var row = ItemRow(config, item.ItemConfigId);
             var place = item.OwnerId == roleId ? Texts.Bag.Pick(isChinese) : PlaceName(world, config, places, item.OwnerId, isChinese);
-            var days = Lifespan.LooseDays(item.StartTime, item.TimeLeft, hourNow, item.TimeScale);
 
-            loose.Add(new LooseRat(item.InstanceId, item.ItemConfigId, ItemName(config, row, item.ItemConfigId), ItemIcon(row), days, place, IsIntact(item, row)));
+            loose.Add(ReadLooseRat(world, config, item, place));
         }
 
+        AddTrapRats(world, config, loose, isChinese);
+
         return loose;
+    }
+
+    private LooseRat ReadLooseRat(BattleLogicWorld world, ConfigManager config, ItemData item, string place)
+    {
+        var row = ItemRow(config, item.ItemConfigId);
+        var days = Lifespan.LooseDays(item.StartTime, item.TimeLeft, world._GameTimeManager?.GetHour() ?? 0, item.TimeScale);
+
+        return new LooseRat(item.InstanceId, item.ItemConfigId, ItemName(config, row, item.ItemConfigId), ItemIcon(row), days, place, IsIntact(item, row));
+    }
+
+    /// <summary>The live rats stored in the auto traps at home. If they can't be read, the other rats still show.</summary>
+    private void AddTrapRats(BattleLogicWorld world, ConfigManager config, List<LooseRat> loose, bool isChinese)
+    {
+        try
+        {
+            if (world._TrapManager is not { } traps || traps._placedTraps is not { } placed) return;
+
+            foreach (var trap in placed.Values)
+            {
+                if (trap == null || TrapRow(config, trap) is not { Prey_Capacity: > 0 } row || !traps.IsTrapInHomeScope(trap)) continue;
+
+                var stored = world._ItemManager?.GetTrapStoreItems(trap.InstanceId);
+                var place = GameNames.NonEmpty(GameNames.Translate(config, row.Name)) ?? Texts.Trap.Pick(isChinese);
+
+                for (var i = 0; stored != null && i < stored.Count; i++)
+                {
+                    if (stored[i] is { ItemCount: > 0 } item && IsLiveRat(item.ItemConfigId)) loose.Add(ReadLooseRat(world, config, item, place) with { IsInTrap = true });
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("reading the rats in traps", ex);
+        }
     }
 
     private Outcome PutRat(Move move, bool isChinese)
@@ -265,7 +304,7 @@ internal sealed class GameRats
 
         var (world, config, agents, _) = game.Value;
 
-        if (!IsHome(agents)) return new Outcome(false, Texts.NotReady.Say(isChinese, Texts.Away.Pick(isChinese)));
+        if (!IsHome(agents)) return new Outcome(false, Texts.Away.Pick(isChinese));
         if (CageOf(agents, move.CageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
 
         var cageName = NameOf(config, agents, move.CageId);
@@ -273,8 +312,15 @@ internal sealed class GameRats
 
         if (item == null || item.ItemCount <= 0 || !IsLiveRat(item.ItemConfigId)) return new Outcome(false, Texts.RatGone.Pick(isChinese));
 
-        var row = ItemRow(config, item.ItemConfigId);
-        var ratName = ItemName(config, row, item.ItemConfigId);
+        var ratId = item.ItemConfigId;
+        var ownerId = item.OwnerId;
+        var isInTrap = TrapStoreConfig.IsStoreOwner(ownerId);
+
+        // A trap that breaks drops the rats it still holds on the floor.
+        if (move.IsFromTrap && !isInTrap) return new Outcome(false, Texts.RatGone.Pick(isChinese));
+
+        var row = ItemRow(config, ratId);
+        var ratName = ItemName(config, row, ratId);
 
         if (!IsIntact(item, row)) return new Outcome(false, Texts.CantCage.Say(isChinese, ratName));
 
@@ -286,34 +332,83 @@ internal sealed class GameRats
 
         cage.Furniture.OnRatCageMouseAdd(move.ItemId);
 
-        return MouseCount(cage.Component) > before
-            ? new Outcome(true, Texts.PutOne.Say(isChinese, ratName, cageName))
-            : new Outcome(false, Texts.Refused.Say(isChinese, ratName, cageName));
+        if (MouseCount(cage.Component) <= before) return new Outcome(false, Texts.Refused.Say(isChinese, ratName, cageName));
+        if (isInTrap) SettleTrap(world, config, TrapStoreConfig.ToTrapInstanceId(ownerId), ratId);
+
+        return new Outcome(true, Texts.PutOne.Say(isChinese, ratName, cageName));
     }
 
-    private Outcome TakeRat(long cageId, int slot, bool isChinese)
+    /// <summary>
+    /// What the game does after the player takes a catch out of an auto trap (TrapManager.OnTakeTrapStoreItem): the
+    /// catch reward, the wear on the trap, and room for the next catch. The rat is already in its cage, so a failure here
+    /// is only logged.
+    /// </summary>
+    private void SettleTrap(BattleLogicWorld world, ConfigManager config, long trapId, int ratId)
+    {
+        try
+        {
+            if (world._TrapManager is not { } traps || PlacedTrapOf(traps, trapId) is not { } trap || TrapRow(config, trap) is not { } row) return;
+
+            var seedGains = new Il2CppSystem.Collections.Generic.List<Il2CppSystem.Collections.Generic.KeyValuePair<int, int>>();
+
+            traps.SettleTakenStoreItem(trap, row, ratId, seedGains);
+            TrapManager.PopSeedGains(seedGains);
+            traps.AfterStoreTaken(trap, 1);
+        }
+        catch (Exception ex)
+        {
+            ReportOnce("settling a trap after taking its rat", ex);
+        }
+    }
+
+    private static PlacedTrap? PlacedTrapOf(TrapManager traps, long trapId)
+    {
+        if (traps._placedTraps is not { } placed) return null;
+
+        foreach (var trap in placed.Values)
+        {
+            if (trap != null && trap.InstanceId == trapId) return trap;
+        }
+
+        return null;
+    }
+
+    private static Config_Trap? TrapRow(ConfigManager config, PlacedTrap trap)
+    {
+        var rows = config._Config_Trap_Dict;
+
+        return rows != null && rows.TryGetValue(trap.TrapConfigId, out var row) ? row : null;
+    }
+
+    private Outcome TakeRat(PageCommand.Take take, bool isChinese)
     {
         var game = LoadedGame();
 
         if (game == null) return new Outcome(false, Texts.NoGame.Pick(isChinese));
 
-        var (_, config, agents, _) = game.Value;
+        var (_, config, agents, role) = game.Value;
 
-        if (!IsHome(agents)) return new Outcome(false, Texts.NotReady.Say(isChinese, Texts.Away.Pick(isChinese)));
-        if (CageOf(agents, cageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
+        if (!IsHome(agents)) return new Outcome(false, Texts.Away.Pick(isChinese));
+        if (CageOf(agents, take.CageId) is not { } cage) return new Outcome(false, Texts.CageGone.Pick(isChinese));
+        if (RatPick.Find(ReadCaged(config, cage.Component, CageHooks.Lifespan), take) is not { } rat) return new Outcome(false, Texts.RatGone.Pick(isChinese));
 
-        var mice = cage.Component.GetMice();
-
-        if (mice == null || slot >= mice.Count || mice[slot] == null) return new Outcome(false, Texts.RatGone.Pick(isChinese));
-
-        var ratName = ItemName(config, ItemRow(config, mice[slot].ConfigId), mice[slot].ConfigId);
-        var before = mice.Count;
-
-        cage.Furniture.OnRatCageMouseReturn(slot);
-
-        return MouseCount(cage.Component) < before
-            ? new Outcome(true, Texts.TookOne.Say(isChinese, ratName))
+        return TryTakeToBag(cage.Furniture, cage.Component, rat.Slot, role.InstanceId)
+            ? new Outcome(true, Texts.TookOne.Say(isChinese, rat.Name))
             : new Outcome(false, Texts.BagFull.Pick(isChinese));
+    }
+
+    /// <summary>
+    /// The steps of the game's OnRatCageMouseReturn, without the bag full message it shows of its own. False when the
+    /// rat does not fit in the bag.
+    /// </summary>
+    private static bool TryTakeToBag(Furniture furniture, RatCageComponent cage, int slot, long roleId)
+    {
+        if (!Furniture.TryRestoreRatCageMouseToBag(roleId, cage.GetMice()[slot])) return false;
+
+        cage.RemoveMouse(slot);
+        furniture.NotifyRatCageUpdated();
+
+        return true;
     }
 
     private static List<(Furniture Furniture, RatCageComponent Component)> CageFurniture(AgentManager agents)

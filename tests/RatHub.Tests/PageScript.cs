@@ -48,6 +48,10 @@ internal sealed class PageScript
 
     public void Click(string expression) => Run($"click({expression})");
 
+    /// <summary>A click at a spot in the window and a time on the page's clock.</summary>
+    public void ClickAt(string expression, int x, int y, long atMs) =>
+        Run($"Date.now = function () {{ return {atMs}; }}; fire({expression}, 'click', {{ clientX: {x}, clientY: {y} }})");
+
     public void Live(bool isLive, string keyName) => Call($"live({(isLive ? "true" : "false")},{JsText.Literal(keyName)})");
 
     public void Open(string viewJson) => Call($"open({viewJson})");

@@ -39,6 +39,9 @@ public static class RatView
     /// <summary>Days on screen: one decimal place, never below 0.</summary>
     public static double Days(float days) => Math.Round(Math.Max(0d, days), 1, MidpointRounding.AwayFromZero);
 
+    /// <summary>A whole number, and 0 only when the cage has no food left at all.</summary>
+    private static double Satiety(float food) => food <= 0f ? 0d : Math.Max(1d, Math.Round(food));
+
     private static void WriteCages(Utf8JsonWriter json, RatScene.Home home)
     {
         json.WriteStartArray("cages");
@@ -55,6 +58,7 @@ public static class RatView
             {
                 json.WriteStartObject();
                 json.WriteNumber("slot", rat.Slot);
+                json.WriteNumber("kind", rat.ConfigId);
                 json.WriteString("name", rat.Name);
                 WriteIcon(json, rat.Icon);
                 json.WriteNumber("days", Days(rat.Days));
@@ -81,7 +85,7 @@ public static class RatView
         json.WriteNumber("stop", (int)work.Stop);
         json.WriteNumber("power", Days(work.Power));
         json.WriteNumber("each", Days(work.PerRat));
-        json.WriteNumber("food", Math.Round(Math.Max(0f, work.Food)));
+        json.WriteNumber("food", Satiety(work.Food));
         json.WriteNumber("foodDays", Days(work.FoodDays));
 
         if (work.Eating != null)

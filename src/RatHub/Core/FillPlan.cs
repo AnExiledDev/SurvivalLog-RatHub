@@ -18,7 +18,12 @@ public static class FillPlan
 
         foreach (var cage in cages.OrderBy(cage => cage.Id == firstCageId ? 0 : 1))
         {
-            for (var room = cage.Room; room > 0 && next < rats.Count; room--) moves.Add(new Move(rats[next++].ItemId, cage.Id));
+            for (var room = cage.Room; room > 0 && next < rats.Count; room--)
+            {
+                var rat = rats[next++];
+
+                moves.Add(new Move(rat.ItemId, cage.Id, rat.IsInTrap));
+            }
         }
 
         return moves;

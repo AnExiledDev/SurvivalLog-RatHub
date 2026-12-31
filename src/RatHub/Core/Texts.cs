@@ -10,12 +10,12 @@ public static class Texts
 
     public static readonly Phrase Source = new("Rat Hub", "老鼠笼中心");
     public static readonly Phrase NoGame = new("Load a game first.", "请先载入游戏。");
-    public static readonly Phrase NotReady = new("Can't move rats right now: {0}.", "现在无法移动老鼠：{0}。");
-    public static readonly Phrase Away = new("you are away from home", "你不在家中");
-    public static readonly Phrase ReadFailed = new("the rats could not be read, see " + Log, "无法读取老鼠，详见 " + Log);
+    public static readonly Phrase Away = new("You are away from home. Rat Hub only works while you are home.", "你不在家中。老鼠笼中心只能在家中使用。");
+    public static readonly Phrase ReadFailed = new("Rat Hub could not read your rats, see " + Log + ".", "无法读取老鼠，详见 " + Log + "。");
     public static readonly Phrase Failed = new("Rat Hub failed, see " + Log + ".", "Rat Hub 出错，详见 " + Log + "。");
     public static readonly Phrase Bag = new("your bag", "背包");
     public static readonly Phrase Storage = new("storage", "储物");
+    public static readonly Phrase Trap = new("a trap", "陷阱");
 
     public static readonly Phrase PutOne = new("{0} went into {1}.", "{0}已放进{1}。");
     public static readonly Phrase TookOne = new("{0} went to your bag.", "{0}已放进背包。");
@@ -30,8 +30,13 @@ public static class Texts
     public static readonly Phrase NothingToFill = new("No loose rats can go in a cage.", "没有能放进笼子的老鼠。");
     public static readonly Phrase NoCages = new("No rat cages at home. Build one first.", "家中没有老鼠笼。请先建造一个。");
     public static readonly Phrase AllFull = new("Every cage is full.", "所有笼子都满了。");
+    public static readonly Phrase StillFilling = new("Rat Hub is still filling your cages.", "还在装笼，请稍等。");
     public static readonly Counted Filled = new(new("{0} rat went into a cage.", "已把 {0} 只老鼠放进笼子。"), new("{0} rats went into cages.", "已把 {0} 只老鼠放进笼子。"));
     public static readonly Counted FillMissed = new(new("{0} rat could not go in.", "{0} 只老鼠没能放进去。"), new("{0} rats could not go in.", "{0} 只老鼠没能放进去。"));
+
+    /// <summary>How a fill went, with the rats that could not go in when there were any.</summary>
+    public static string FillResult(bool isChinese, int put, int missed) =>
+        JoinTexts.Sentences(isChinese, new[] { Filled.Say(isChinese, put), missed > 0 ? FillMissed.Say(isChinese, missed) : "" });
 
     public static readonly Counted UninstallNeedsRoom = new(
         new("Rat Hub uninstall: make room in your bag for {0} more rat. It is from a cage holding more than the normal number.",
@@ -65,16 +70,16 @@ public static class Texts
         ("could", new("{0} power / 10 min when running", "运行时 {0} 电力 / 10 分钟")),
         ("each", new("{0} per rat", "每鼠 {0}")),
         ("satiety", new("{0} satiety left", "剩余饱腹度 {0}")),
-        ("eating", new("Eating: {0}", "正在吃：{0}")),
+        ("eating", new("Eating: {0} ({1}%)", "正在吃：{0}（{1}%）")),
         ("catHome", new("Cat at home: power +{0}%", "猫在家：发电 +{0}%")),
         ("catHere", new("Cat watching: power +{0}%", "猫在监工：发电 +{0}%")),
         ("feed0", new("Power +{0}%", "发电 +{0}%")),
         ("feed1", new("Food use -{0}%", "耗粮 -{0}%")),
         ("feed2", new("Lifespan +{0}%", "寿命 +{0}%")),
         ("pets", new("Pets can put rats here", "宠物可以放入老鼠")),
-        ("cantCage", new("Can't go in a cage", "不能放进笼子")),
+        ("cantCage", new("{0}. Can't go in a cage.", "{0}。不能放进笼子。")),
         ("noCages", NoCages),
-        ("noLoose", new("No live rats in your bag or storage.", "背包和储物里没有活着的老鼠。")),
+        ("noLoose", new("No live rats in your bag, storage or traps.", "背包、储物和陷阱里没有活着的老鼠。")),
         ("allFull", AllFull),
         ("noGame", NoGame),
         ("escClose", new("Esc closes the window", "按 Esc 关闭窗口")),

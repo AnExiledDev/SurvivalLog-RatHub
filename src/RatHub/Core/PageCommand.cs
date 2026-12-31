@@ -28,8 +28,11 @@ public abstract record PageCommand
     /// <summary>Put one loose rat (an item id) into one cage (a furniture id).</summary>
     public sealed record Put(long ItemId, long CageId) : PageCommand;
 
-    /// <summary>Take the rat in one slot of a cage back out to the bag.</summary>
-    public sealed record Take(long CageId, int Slot) : PageCommand;
+    /// <summary>
+    /// Take a rat out of a cage to the bag. The slot is where the window last showed it; its kind and days left tell it
+    /// from another rat that has moved into that slot since.
+    /// </summary>
+    public sealed record Take(long CageId, int Slot, int ConfigId, double Days) : PageCommand;
 
     /// <summary>Let pets put rats in a cage, or stop them.</summary>
     public sealed record Pets(long CageId, bool IsAllowed) : PageCommand;
@@ -65,7 +68,7 @@ public abstract record PageCommand
             ("fill", 1) => new Fill(0),
             ("fill", 2) when TryId(parts[1], out var first) => new Fill(first),
             ("put", 3) when TryId(parts[1], out var item) && TryId(parts[2], out var cage) => new Put(item, cage),
-            ("take", 3) when TryId(parts[1], out var cage) && TrySlot(parts[2], out var slot) => new Take(cage, slot),
+            ("take", 5) when TryId(parts[1], out var cage) && TryCount(parts[2], out var slot) && TryCount(parts[3], out var kind) && TryDays(parts[4], out var days) => new Take(cage, slot, kind, days),
             ("pets", 3) when TryId(parts[1], out var cage) && parts[2] is "0" or "1" => new Pets(cage, parts[2] == "1"),
             ("ready", 1) => new Ready(),
             ("noscript", 1) => new NoScript(),
@@ -76,5 +79,7 @@ public abstract record PageCommand
 
     private static bool TryId(string text, out long id) => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out id) && id > 0;
 
-    private static bool TrySlot(string text, out int slot) => int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out slot) && slot >= 0;
+    private static bool TryCount(string text, out int count) => int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out count);
+
+    private static bool TryDays(string text, out double days) => double.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out days);
 }

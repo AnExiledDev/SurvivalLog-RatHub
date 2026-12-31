@@ -1,6 +1,6 @@
 // Rat Hub's web half. Runs in Root.html, the document every game page iframe sits in. Draws the window over all of
-// them in the look the mods share (ExiledLook): the live rats in the bag and storage on the left, and the rat cages at
-// home on the right with their rats, power and food. It also puts a rat button in the HUD's tool column through
+// them in the look the mods share (ExiledLook): the live rats in the bag, storage and traps on the left, and the rat
+// cages at home on the right with their rats, power and food. It also puts a rat button in the HUD's tool column through
 // Exiled's Toolkit. Talks to the plugin through the Toolkit's send ("slmod|rathub|<verb>") and is driven by
 // window.__slrathub. A refresh keeps every node and writes only what changed.
 (function () {
@@ -12,6 +12,9 @@
   var DOCK_ORDER = 70;
   var UI_SIZE_NAME = 'RatHub';
   var BUSY_TIMEOUT_MS = 5000;
+  // The second click of a double click comes this soon after the first, about this close to it.
+  var DOUBLE_CLICK_MS = 500;
+  var DOUBLE_CLICK_PX = 6;
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var RAT_PATH = 'M4 15c0-4 3.2-7 7.2-7 1 0 1.9.2 2.7.5A3 3 0 0 1 20 10a3 3 0 0 1-1.7 2.7c.5.7.7 1.4.7 2.3 0 .6-.4 1-1 1H5c-.6 0-1-.4-1-1zm0 2c-1.7 0-3 1.3-3 3h2c0-.6.4-1 1-1h3v-2z';
   var BOLT_PATH = 'M13 2 4 14h6l-1 8 9-12h-6z';
@@ -27,6 +30,7 @@
   var ui = null;
   var isBusy = false;
   var busyTimer = 0;
+  var lastMove = { at: 0, x: 0, y: 0 };
   var hasReportedHudPlaced = false;
 
   // The Toolkit's page API (window.ExiledToolkit). The game can run its script after this one, so this stays null
@@ -60,8 +64,8 @@
     if (etk) etk.send(PREFIX, message);
   }
 
-  // One press at a time: a double click would otherwise ask twice. Every press is answered by a status line, which
-  // frees the buttons; the timer frees them anyway if that answer never comes.
+  // One press at a time. Every press is answered by a status line, which frees the buttons; the timer frees them anyway
+  // if that answer never comes.
   function sendAction(message) {
     if (isBusy) return;
 
@@ -69,6 +73,17 @@
     clearTimeout(busyTimer);
     busyTimer = setTimeout(clearBusy, BUSY_TIMEOUT_MS);
     send(message);
+  }
+
+  // The next rat moves up into the spot of the one that just left, so the second click of a double click would move that
+  // one too.
+  function isSecondClick(e) {
+    var now = Date.now();
+    var isSecond = now - lastMove.at < DOUBLE_CLICK_MS && Math.abs(e.clientX - lastMove.x) <= DOUBLE_CLICK_PX && Math.abs(e.clientY - lastMove.y) <= DOUBLE_CLICK_PX;
+
+    if (!isSecond) lastMove = { at: now, x: e.clientX, y: e.clientY };
+
+    return isSecond;
   }
 
   function clearBusy() {
@@ -106,7 +121,7 @@
     var shape = document.createElementNS(SVG_NS, 'path');
 
     node.setAttribute('viewBox', '0 0 24 24');
-        shape.setAttribute('d', path);
+    shape.setAttribute('d', path);
     shape.setAttribute('fill', 'currentColor');
     node.appendChild(shape);
 
@@ -255,6 +270,8 @@
       return;
     }
 
+    if ((action === 'take' || action === 'put') && isSecondClick(e)) return;
+
     sendAction(args ? action + '|' + args : action);
   }
 
@@ -307,7 +324,7 @@
     var rats = 0;
     var power = 0;
     var hungry = 0;
-    var dying = 0;
+    var dying = isHome ? countDying(state.data.loose || []) : 0;
 
     cages.forEach(function (cage) {
       rats += cage.rats.length;
@@ -315,13 +332,17 @@
       if (cage.stop === 0) power += cage.power;
       if (cage.stop === 2) hungry++;
 
-      dying += cage.rats.filter(function (rat) { return rat.days < 1; }).length;
+      dying += countDying(cage.rats);
     });
 
     fill(ui.power, cages.some(function (cage) { return cage.stop !== undefined; }), say('power', tenth(power)));
     fill(ui.caged, cages.length > 0, say('caged', rats));
     fill(ui.hungry, hungry > 0, say('hungry', hungry));
     fill(ui.dying, dying > 0, say('dying', dying));
+  }
+
+  function countDying(rats) {
+    return rats.filter(function (rat) { return rat.days < 1; }).length;
   }
 
   function fill(node, isShown, text) {
@@ -428,13 +449,13 @@
     look().show(part.foodText, !isOut && cage.foodDays > 0);
     look().text(part.foodText, say('satiety', cage.food));
     look().show(part.eating, !!meal);
-    look().text(part.eating, meal ? say('eating', meal.name) + ' (' + Math.round(meal.left * 100) + '%)' : '');
+    look().text(part.eating, meal ? say('eating', meal.name, Math.round(meal.left * 100)) : '');
   }
 
   // What raises the cage's numbers right now, as [what it does, how long is left].
   function bonuses(cage) {
     var lines = (cage.feeds || []).map(function (feed) {
-      return [say(FEEDS[feed.kind], feed.percent), feed.hours < 48 ? say('hours', feed.hours) : say('days', Math.floor(feed.hours / 24))];
+      return [say(FEEDS[feed.kind], feed.percent), feed.hours < 48 ? say('hours', feed.hours) : say('days', tenth(feed.hours / 24))];
     });
 
     if (cage.cat > 0) lines.unshift([say(cage.catHere ? 'catHere' : 'catHome', cage.cat), '']);
@@ -474,7 +495,7 @@
     var share = rat.max > 0 ? rat.days / rat.max : 0;
     var tone = rat.days < 1 ? ' bad' : share < 0.25 ? ' warn' : '';
 
-    look().attr(node, 'data-args', cageId + '|' + rat.slot);
+    look().attr(node, 'data-args', [cageId, rat.slot, rat.kind, rat.days].join('|'));
     look().img(part.icon, rat.icon);
     look().text(part.name, rat.name);
     look().text(part.left, say('daysOf', rat.max, rat.days));
@@ -520,10 +541,11 @@
 
   function drawLoose(row, rat, target) {
     var part = row.rhBits;
+    var left = say('daysIn', rat.days, rat.place);
 
     look().img(part.icon, rat.icon);
     look().text(part.name, rat.name);
-    look().text(part.left, say('daysIn', rat.days, rat.place) + (rat.ok ? '' : '. ' + say('cantCage')));
+    look().text(part.left, rat.ok ? left : say('cantCage', left));
     look().cls(part.left, daysTone(rat.days));
     look().show(part.put, rat.ok);
     look().text(part.put, say('put'));
@@ -570,6 +592,9 @@
   function live(isLive, key) {
     state.isLive = !!isLive;
     state.key = key || '';
+
+    // The next save has cages of its own.
+    if (!state.isLive) state.picked = 0;
 
     if (ui && state.isOpen) renderKeys();
 

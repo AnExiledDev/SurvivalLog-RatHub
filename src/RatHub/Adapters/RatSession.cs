@@ -81,7 +81,10 @@ internal sealed class RatSession
         if (_isOpen && now >= _nextRefreshAt) PushView(now);
     }
 
-    /// <summary>One rat a frame while a fill runs; the last one reports how it went.</summary>
+    /// <summary>
+    /// One rat a frame while a fill runs. The window keeps its usual refresh once a second meanwhile. The last rat
+    /// reports how it went and redraws it.
+    /// </summary>
     private void FillStep()
     {
         if (!_fill.TryNext(out var move)) return;
@@ -89,18 +92,13 @@ internal sealed class RatSession
         var outcome = _game.Put(move);
 
         if (!outcome.IsDone) _log("fill: " + outcome.Text);
-
-        _nextRefreshAt = 0f;
-
         if (!_fill.Record(outcome.IsDone)) return;
 
         var isChinese = GameLanguage.IsChinese();
-        var text = Texts.Filled.Say(isChinese, _fill.Put);
 
-        if (_fill.Missed > 0) text += " " + Texts.FillMissed.Say(isChinese, _fill.Missed);
-
-        Report(new Outcome(_fill.Put > 0, text));
+        Report(new Outcome(_fill.Put > 0, Texts.FillResult(isChinese, _fill.Put, _fill.Missed)));
         _fill.Clear();
+        _nextRefreshAt = 0f;
     }
 
     /// <summary>One command that throws must not cost the rest of the frame its commands or the key checks.</summary>
@@ -134,7 +132,7 @@ internal sealed class RatSession
                 Report(_game.Put(new Move(put.ItemId, put.CageId)));
                 break;
             case PageCommand.Take take:
-                Report(_game.Take(take.CageId, take.Slot));
+                Report(_game.Take(take));
                 break;
             case PageCommand.Pets pets:
                 Report(_game.LetPets(pets.CageId, pets.IsAllowed));
@@ -170,7 +168,12 @@ internal sealed class RatSession
     {
         var isChinese = GameLanguage.IsChinese();
 
-        if (_fill.HasWork) return;
+        if (_fill.HasWork)
+        {
+            Report(new Outcome(false, Texts.StillFilling.Pick(isChinese)));
+
+            return;
+        }
 
         switch (_game.Read())
         {
@@ -188,7 +191,7 @@ internal sealed class RatSession
                 Report(new Outcome(false, NothingToFill(home).Pick(isChinese)));
                 return;
             case RatScene.NotReady notReady:
-                Report(new Outcome(false, Texts.NotReady.Say(isChinese, notReady.Reason)));
+                Report(new Outcome(false, notReady.Reason));
                 return;
             default:
                 Report(new Outcome(false, Texts.NoGame.Pick(isChinese)));

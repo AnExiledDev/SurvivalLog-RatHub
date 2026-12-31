@@ -52,10 +52,14 @@ public enum FeedKind
 public sealed record FeedBonus(FeedKind Kind, int Percent, float Hours);
 
 /// <summary>
-/// A live rat in the bag or a home storage. CanCage is false for one the game would refuse, such as a partially
+/// A live rat in the bag, a home storage or an auto trap. CanCage is false for one the game would refuse, such as a partially
 /// eaten rat.
 /// </summary>
-public sealed record LooseRat(long ItemId, int ConfigId, string Name, string? Icon, float Days, string Place, bool CanCage);
+public sealed record LooseRat(long ItemId, int ConfigId, string Name, string? Icon, float Days, string Place, bool CanCage)
+{
+    /// <summary>Whether an auto trap holds it.</summary>
+    public bool IsInTrap { get; init; }
+}
 
 /// <summary>What the window can show right now.</summary>
 public abstract record RatScene
@@ -66,11 +70,12 @@ public abstract record RatScene
 
     public sealed record NoGame : RatScene;
 
-    /// <summary>A game is loaded but the cages can't be reached, with the reason.</summary>
+    /// <summary>A game is loaded but the cages can't be reached, with the reason as a full sentence.</summary>
     public sealed record NotReady(string Reason) : RatScene;
 
     public sealed record Home(IReadOnlyList<Cage> Cages, IReadOnlyList<LooseRat> Loose) : RatScene;
 }
 
 /// <summary>One rat going into one cage.</summary>
-public readonly record struct Move(long ItemId, long CageId);
+/// <param name="IsFromTrap">Whether an auto trap held the rat when the move was planned.</param>
+public readonly record struct Move(long ItemId, long CageId, bool IsFromTrap = false);
